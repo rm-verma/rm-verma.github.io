@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrier Lyapunov control — Ram Milan Kumar Verma</title>
+<meta name="description" content="Barrier Lyapunov function based control of uncrewed surface vessels under static and dynamic motion constraints and input saturation: models, design and papers by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="author" content="Ram Milan Kumar Verma">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%233b82f6'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%2306b6d4'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%236366f1'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%23d946ef'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../honours.html">Awards</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="../cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="strip"></div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="back-link" href="../research.html">← All research threads</a>
+    <div class="chips"><span class="chip red">Thread B</span><span class="chip">Barrier Lyapunov function · State constraints · Stability proof</span></div>
+    <h1>Barrier Lyapunov control under <span class="grad">motion constraints</span></h1>
+    <p class="lead">Keeping a surface vessel's position, heading and velocities inside prescribed — and possibly time-varying — bounds for all time, as a structural property of the Lyapunov function rather than a soft penalty.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap thread-top">
+    <div class="card"><div class="card-body">
+      <p class="eyebrow blue">Overview</p>
+      <h3>Constraints as a guarantee</h3>
+      <p>A controller that keeps a surface vessel's states inside prescribed bounds for all time — not as a soft penalty, but as a structural property of the Lyapunov function itself. Useful when the constraint is a channel, a safety envelope, or a sensor's field of view rather than a preference.</p>
+      <p>The latest work handles asymmetric bounds on position and heading, symmetric bounds on surge, sway and yaw rate, bounds that change with time, and actuator saturation — all in one design.</p>
+    </div></div>
+    <figure class="card" style="margin:0">
+      <div class="fig">
+        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a trajectory confined within a barrier corridor">
+          <path class="hair" d="M12 40 C 70 18, 140 92, 208 46"/>
+          <path class="hair" d="M12 106 C 70 84, 140 158, 208 112"/>
+          <path class="stroke" d="M12 73 C 70 51, 140 125, 208 79" stroke-dasharray="6 5"/>
+          <path class="hot" d="M12 78 C 52 44, 92 96, 128 88 S 176 96, 208 84"/>
+          <line x1="12" y1="40" x2="12" y2="106" class="hair"/>
+          <line x1="208" y1="46" x2="208" y2="112" class="hair"/>
+          <text x="16" y="33">barrier</text>
+          <text x="150" y="120">reference</text>
+        </svg>
+        <figcaption>Motion confined by a barrier Lyapunov certificate</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow">Papers in this thread</p>
+    <h2 class="h2">Related publications</h2>
+    <ul class="pubs" style="margin-top:22px">
+      <li class="card pub"><span class="pub-id a">arXiv</span><div>
+        <h3>Trajectory Tracking for Uncrewed Surface Vessels with Input Saturation and Dynamic Motion Constraints</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">arXiv:2603.05115 · 2026</p>
+        <div class="meta"><span class="status pre">Preprint</span><a class="link-pill" href="https://arxiv.org/abs/2603.05115" target="_blank" rel="noopener">arXiv ↗</a></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id c">C2</span><div>
+        <h3>Barrier Lyapunov Function-Based Controller for Surface Vessels With Motion Constraints</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">AIAA SciTech Forum · Orlando, Florida, USA · 2025</p>
+        <div class="meta"><span class="status pub-ok">Published</span><a class="link-pill" href="https://doi.org/10.2514/6.2025-1903" target="_blank" rel="noopener">DOI 10.2514/6.2025-1903 ↗</a></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id j">J1</span><div>
+        <h3>Barrier Lyapunov Function-based Controller for Surface Vessels with Motion Constraints</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <div class="meta"><span class="status prep">Under preparation</span></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id p">P1</span><div>
+        <h3>Barrier Lyapunov Function-based Controller for Surface Vessels with Motion Constraints</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">Indo–German Workshop on Frontiers of Robot Learning, IIT Bombay · Jul 2024</p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div>
+      <p class="eyebrow violet">Technical details</p>
+      <h2 class="h2">Constraints, barrier function and saturation</h2>
+      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2603.05115" target="_blank" rel="noopener">arXiv:2603.05115</a>. See the paper for the full control laws, proofs and simulation results.</p>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <h3>Abstract</h3>
+      <p>This work addresses the problem of constrained motion control of the uncrewed surface vessels. The constraints are imposed on states/inputs of the vehicles due to the physical limitations, mission requirements, and safety considerations. We develop a nonlinear feedback controller utilizing log-type Barrier Lyapunov Functions to enforce static and dynamic motion constraints. The proposed scheme uniquely addresses asymmetric constraints on position and heading alongside symmetric constraints on surge, sway, and yaw rates. Additionally, a smooth input saturation model is incorporated in the design to guarantee stability even under actuator bounds, which, if unaccounted for, can lead to severe performance degradation and poor tracking. Rigorous Lyapunov stability analysis shows that the closed-loop system remains stable and that all state variables remain within their prescribed bounds at all times, provided the initial conditions also lie within those bounds. Numerical simulations demonstrate the effectiveness of the proposed strategies for surface vessels without violating the motion and actuator constraints.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Vessel model (3-DOF)</h3>
+      <div class="eq-block">
+        $$\dot{\boldsymbol\eta}=\boldsymbol J(\psi)\boldsymbol\nu,\qquad \dot{\boldsymbol\nu}=\boldsymbol M^{-1}\left[\boldsymbol\tau-\boldsymbol C(\boldsymbol\nu)\boldsymbol\nu-\boldsymbol D(\boldsymbol\nu)\boldsymbol\nu+\boldsymbol b\right],\qquad \boldsymbol J(\psi)=\begin{bmatrix}\cos\psi&amp;-\sin\psi&amp;0\\ \sin\psi&amp;\cos\psi&amp;0\\ 0&amp;0&amp;1\end{bmatrix}$$
+      </div>
+      <ul class="sym">
+        <li>\(\boldsymbol\eta = [x\; y\; \psi]^\top\) — position (North, East) and heading; \(\boldsymbol\nu = [u\; v\; r]^\top\) — surge, sway, yaw rate</li>
+        <li>\(\boldsymbol M\) — inertia including added mass; \(\boldsymbol C(\boldsymbol\nu)\) — Coriolis; \(\boldsymbol D(\boldsymbol\nu)\) — damping; \(\boldsymbol b\) — disturbance (taken as zero in this design)</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Time-varying, asymmetric motion constraints</h3>
+      <p>With tracking errors \(\boldsymbol e_1 = \boldsymbol\eta - \boldsymbol\eta_d\) and \(\boldsymbol e_2 = \boldsymbol\nu - \boldsymbol\nu_d\), each position and heading error must stay inside a band that can move with time:</p>
+      <div class="eq-block">
+        $$\eta_i - \eta_{di} \in \left(-k_{ai}(t),\, k_{bi}(t)\right),\qquad k_{ai}(t) = \eta_{di}(t) - \underline{k}_{ci}(t),\qquad k_{bi}(t) = \bar{k}_{ci}(t) - \eta_{di}(t)$$
+      </div>
+      <p>The asymmetric log-type barrier Lyapunov function grows without bound as an error approaches either edge of its band, so a controller that keeps it bounded keeps the vessel inside the constraints:</p>
+      <div class="eq-block">
+        $$\mathcal V_1=\frac12\sum_{i=1}^{3}\left[q(e_{1i})\ln\!\left(\frac{k_{bi}^2}{k_{bi}^2-e_{1i}^2}\right)+\bigl(1-q(e_{1i})\bigr)\ln\!\left(\frac{k_{ai}^2}{k_{ai}^2-e_{1i}^2}\right)\right],\qquad q(e)=\begin{cases}1, &amp; e&gt;0\\ 0, &amp; e\le 0\end{cases}$$
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Smooth input saturation</h3>
+      <p>The commanded input \(\boldsymbol\tau_c\) may exceed the actuator limits; a smooth saturation model produces the applied input \(\boldsymbol\tau\), which stays within the forward and reverse limits \(\tau_{iM}\), \(\tau_{im}\):</p>
+      <div class="eq-block">
+        $$\dot{\boldsymbol\zeta}=\boldsymbol Q(\boldsymbol I-\boldsymbol G_M)\boldsymbol\tau_c-\boldsymbol\rho\boldsymbol\zeta+(\boldsymbol I-\boldsymbol Q)(\boldsymbol I-\boldsymbol G_m)\boldsymbol\tau_c,\qquad \boldsymbol\zeta(0)=\boldsymbol 0,\qquad \boldsymbol\tau=\boldsymbol\zeta$$
+      </div>
+      <ul class="sym">
+        <li>\(\boldsymbol G_M = \mathrm{diag}\big[(\tau_i/\tau_{iM})^n\big]\), \(\boldsymbol G_m = \mathrm{diag}\big[(\tau_i/\tau_{im})^n\big]\), \(n \ge 2\) even</li>
+        <li>\(\boldsymbol Q = \mathrm{diag}[q_i]\) with \(q_i\) as above; \(\boldsymbol\rho = \mathrm{diag}[\rho_1, \rho_2, \rho_3]\), \(\rho_i &gt; 0\)</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Main results</h3>
+      <ul class="key-list">
+        <li>Static and dynamic (time-varying) motion constraints enforced with log-type barrier Lyapunov functions.</li>
+        <li>Asymmetric constraints on position and heading together with symmetric constraints on surge, sway and yaw rate.</li>
+        <li>Smooth input saturation built into the design, so stability holds under actuator bounds.</li>
+        <li>Closed loop stable, with every state inside its prescribed bounds at all times whenever the initial conditions start inside them.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Read the full paper</h2>
+    <p>The control laws, proofs and simulation results are in the preprint.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="https://arxiv.org/abs/2603.05115" target="_blank" rel="noopener">arXiv preprint</a>
+      <a class="btn btn-ghost" href="../research.html">All research threads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</body>
+</html>

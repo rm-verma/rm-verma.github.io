@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking with input magnitude &amp; rate limits — Ram Milan Kumar Verma</title>
+<meta name="description" content="Trajectory tracking control of uncrewed surface vessels with actuator magnitude and rate limits under disturbances: models, control design and papers by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="author" content="Ram Milan Kumar Verma">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%233b82f6'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%2306b6d4'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%236366f1'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%23d946ef'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../honours.html">Awards</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="../cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="strip"></div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="back-link" href="../research.html">← All research threads</a>
+    <div class="chips"><span class="chip amber">Thread C</span><span class="chip">Saturation · Rate limits · Disturbance rejection</span></div>
+    <h1>Trajectory tracking with <span class="grad">input magnitude &amp; rate limits</span></h1>
+    <p class="lead">Tracking control for uncrewed surface vessels whose thrusters have both a maximum output and a maximum slew — designed so the closed loop still converges under environmental disturbance.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap thread-top">
+    <div class="card"><div class="card-body">
+      <p class="eyebrow blue">Overview</p>
+      <h3>Why actuator limits matter</h3>
+      <p>Thrusters have a maximum output and a maximum slew. Ignore the second and a controller that looks fine in simulation will chatter a real propulsion system to pieces. This line designs tracking control that respects both, in the presence of environmental disturbance, and proves the resulting closed loop still converges.</p>
+      <p>The design uses Lyapunov-based backstepping: the vessel dynamics are augmented with a smooth saturation model of the actuators, and a disturbance observer estimates wind, wave and current effects. The limits may be asymmetric and different for each actuator, so the method does not assume equally capable thrusters.</p>
+    </div></div>
+    <figure class="card" style="margin:0">
+      <div class="fig">
+        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: actuator command saturating against magnitude and rate limits">
+          <line x1="20" y1="20" x2="20" y2="130" class="hair"/>
+          <line x1="20" y1="130" x2="205" y2="130" class="hair"/>
+          <line x1="20" y1="44" x2="205" y2="44" class="hair"/>
+          <line x1="20" y1="116" x2="205" y2="116" class="hair"/>
+          <path class="stroke" d="M20 116 C 48 30, 70 22, 96 44 S 126 128, 150 108 S 186 52, 205 62"/>
+          <path class="hot" d="M20 116 L52 44 L96 44 L128 116 L152 110 C 176 78, 192 62, 205 64"/>
+          <text x="24" y="38">+u̅</text>
+          <text x="24" y="127">−u̅</text>
+          <text x="150" y="26">rate-limited</text>
+        </svg>
+        <figcaption>Command vs. magnitude- and rate-limited actuation</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow">Papers in this thread</p>
+    <h2 class="h2">Related publications</h2>
+    <ul class="pubs" style="margin-top:22px">
+      <li class="card pub"><span class="pub-id j">J2</span><div>
+        <h3>Trajectory Tracking Control of Surface Vessels with Constrained Input Magnitude and Rate in the Presence of Disturbances</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">IEEE Journal of Oceanic Engineering</p>
+        <div class="meta"><span class="status acc">Accepted</span></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id c">C3</span><div>
+        <h3>Trajectory Tracking Control of Surface Vessels With Constrained Input in the Presence of Disturbances</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">AIAA SciTech Forum · Orlando, Florida, USA · 2025</p>
+        <div class="meta"><span class="status pub-ok">Published</span><a class="link-pill" href="https://doi.org/10.2514/6.2025-1904" target="_blank" rel="noopener">DOI 10.2514/6.2025-1904 ↗</a></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id a">arXiv</span><div>
+        <h3>Trajectory Tracking Control of USV with Actuator Constraints in the Presence of Disturbances</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">arXiv:2506.17005 · 2025</p>
+        <div class="meta"><span class="status pre">Preprint</span><a class="link-pill" href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv ↗</a></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id p">S1</span><div>
+        <h3>Trajectory Tracking Control of Surface Vessels with Constrained Input in the Presence of Disturbances</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">Cyber Physical Systems Symposium · IISc Bangalore · Jul 2024</p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div>
+      <p class="eyebrow violet">Technical details</p>
+      <h2 class="h2">Model, actuator model and observer</h2>
+      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv:2506.17005</a>. See the paper for the full backstepping design, stability proofs and simulation results.</p>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <h3>Problem</h3>
+      <p>For a fully actuated surface vessel with an unknown, time-varying disturbance \(\boldsymbol b(t)\), make the position and heading \(\boldsymbol\eta(t)\) track a smooth reference \(\boldsymbol\eta_d(t)\) while every actuator stays within asymmetric magnitude bounds — and, in the second problem, within rate bounds too — with all closed-loop signals bounded:</p>
+      <div class="eq-block">
+        $$-\tau_{im} &lt; \tau_i &lt; \tau_{iM},\qquad -\tau_{idM} &lt; \dot\tau_i &lt; \tau_{idM}$$
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Vessel model (3-DOF)</h3>
+      <div class="eq-block">
+        $$\dot{\boldsymbol{\eta}}=\boldsymbol{J}(\psi)\boldsymbol{\nu},\qquad \dot{\boldsymbol{\nu}}=\boldsymbol{M}^{-1}\left[\boldsymbol{\tau}-\boldsymbol{C}(\boldsymbol{\nu})\boldsymbol{\nu}-\boldsymbol{D}(\boldsymbol{\nu})\boldsymbol{\nu}+\boldsymbol{b}\right],\qquad \boldsymbol{J}(\psi)=\begin{bmatrix}\cos\psi&amp;-\sin\psi&amp;0\\ \sin\psi&amp;\cos\psi&amp;0\\ 0&amp;0&amp;1\end{bmatrix}$$
+        $$\boldsymbol{M}=\begin{bmatrix}m_{11}&amp;0&amp;0\\0&amp;m_{22}&amp;m_{23}\\0&amp;m_{32}&amp;m_{33}\end{bmatrix},\qquad \boldsymbol{C}(\boldsymbol{\nu})=\begin{bmatrix}0&amp;0&amp;-m_{22}v-m_{23}r\\0&amp;0&amp;m_{11}u\\m_{22}v+m_{23}r&amp;-m_{11}u&amp;0\end{bmatrix}$$
+        $$\boldsymbol{D}(\boldsymbol{\nu})=\begin{bmatrix}-X_u-X_{|u|u}|u|&amp;0&amp;0\\0&amp;-Y_v-Y_{|v|v}|v|-Y_{|r|v}|r|&amp;-Y_r-Y_{|v|r}|v|-Y_{|r|r}|r|\\0&amp;-N_v-N_{|v|v}|v|-N_{|r|v}|r|&amp;-N_r-N_{|v|r}|v|-N_{|r|r}|r|\end{bmatrix}$$
+        $$m_{11}=m-X_{\dot u},\quad m_{22}=m-Y_{\dot v},\quad m_{33}=I_z-N_{\dot r},\quad m_{23}=mx_g-Y_{\dot r},\quad m_{32}=mx_g-N_{\dot v}$$
+      </div>
+      <ul class="sym">
+        <li>\(\boldsymbol\eta = [x,\, y,\, \psi]^\top\) — Earth-fixed position and heading</li>
+        <li>\(\boldsymbol\nu = [u,\, v,\, r]^\top\) — body-fixed surge, sway and yaw rate</li>
+        <li>\(\boldsymbol\tau\) — control forces and moment; \(\boldsymbol b\) — wind, wave and current disturbance</li>
+        <li>\(m\), \(I_z\), \(x_g\) — mass, yaw inertia, centre offset; \(X, Y, N\) — hydrodynamic derivatives</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Smooth asymmetric saturation model</h3>
+      <p>The controller's command \(\boldsymbol\tau_c\) passes through a smooth actuator model whose output \(\boldsymbol\tau\) stays inside the bounds:</p>
+      <div class="eq-block">
+        $$\dot{\boldsymbol{\zeta}}=\boldsymbol{Q}(\boldsymbol{I}-\boldsymbol{G}_M)\boldsymbol{\tau}_c-\boldsymbol{\rho}\boldsymbol{\zeta}+(\boldsymbol{I}-\boldsymbol{Q})(\boldsymbol{I}-\boldsymbol{G}_m)\boldsymbol{\tau}_c,\qquad \boldsymbol{\zeta}(0)=\boldsymbol{0},\qquad \boldsymbol{\tau}=\boldsymbol{\zeta}$$
+      </div>
+      <ul class="sym">
+        <li>\(g_{iM} = (\tau_i/\tau_{iM})^n\), \(g_{im} = (\tau_i/\tau_{im})^n\), with \(n \ge 2\) even</li>
+        <li>\(q_i = 1\) if \(\zeta_i &gt; 0\), otherwise \(0\); \(\boldsymbol\rho = \mathrm{diag}(\rho_i) &gt; 0\)</li>
+      </ul>
+      <p style="margin-top:14px">For a bounded command \(\|\boldsymbol\tau_c\| \le \tau_{cM}\), the actuator output stays strictly inside its limits:</p>
+      <div class="eq-block">
+        $$\tau_{i0M}=\tau_{iM}\left[\frac{\tau_{cM}}{\tau_{cM}+\rho_i\tau_{iM}}\right]^{1/n} &lt; \tau_{iM},\qquad \tau_{i0m}=\tau_{im}\left[\frac{\tau_{cM}}{\tau_{cM}-\rho_i\tau_{im}}\right]^{1/n} &lt; \tau_{im}$$
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Disturbance observer</h3>
+      <div class="eq-block">
+        $$\hat{\boldsymbol b} = \boldsymbol z + \boldsymbol K_0\boldsymbol M\boldsymbol\nu,\qquad \dot{\boldsymbol z} = -\boldsymbol K_0\boldsymbol z - \boldsymbol K_0\left[\boldsymbol\tau - \boldsymbol C\boldsymbol\nu - \boldsymbol D\boldsymbol\nu + \boldsymbol K_0\boldsymbol M\boldsymbol\nu\right]$$
+      </div>
+      <p>The estimation error obeys \(\dot{\boldsymbol b}_e = \dot{\boldsymbol b} - \boldsymbol K_0\boldsymbol b_e\), so \(\|\boldsymbol b_e\|\) converges to a ball whose size shrinks as the observer gain \(\boldsymbol K_0\) grows.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Main results</h3>
+      <ul class="key-list">
+        <li>Lyapunov-based nonlinear feedback controllers that account for both magnitude and rate limits of the actuators.</li>
+        <li>Stability of the closed loop, with the actuator bounds respected at all times when the initial actuator values lie within their limits.</li>
+        <li>Limits can be asymmetric and different for each actuator — no assumption of equally capable thrusters.</li>
+        <li>Validated in simulation on several reference trajectories and initial conditions.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Read the full paper</h2>
+    <p>The full backstepping design, proofs and simulation results are in the preprint.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv preprint</a>
+      <a class="btn btn-ghost" href="../research.html">All research threads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</body>
+</html>

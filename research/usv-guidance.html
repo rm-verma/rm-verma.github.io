@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidance for unmanned surface vessels — Ram Milan Kumar Verma</title>
+<meta name="description" content="Approach-angle and time-constrained guidance of unmanned surface vessels based on true proportional navigation: papers by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="author" content="Ram Milan Kumar Verma">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%233b82f6'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%2306b6d4'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%236366f1'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%23d946ef'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../honours.html">Awards</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="../cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="strip"></div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="back-link" href="../research.html">← All research threads</a>
+    <div class="chips"><span class="chip blue">Thread A</span><span class="chip">TPN · Impact angle · Time constraint · Underactuated</span></div>
+    <h1>Guidance for <span class="grad">unmanned surface vessels</span></h1>
+    <p class="lead">Terminal guidance laws that deliver a surface vessel to a target with a specified approach angle — and, separately, with a specified time of arrival — built on true-proportional-navigation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap thread-top">
+    <div class="card"><div class="card-body">
+      <p class="eyebrow blue">Overview</p>
+      <h3>From missiles to boats</h3>
+      <p>Terminal guidance laws that deliver a surface vessel to a target with a specified approach angle, and separately with a specified time of arrival, built on true-proportional-navigation. The interesting part is that a USV cannot slew like a missile: the same geometry that makes PN elegant in air becomes a genuinely constrained problem on water.</p>
+    </div></div>
+    <figure class="card" style="margin:0">
+      <div class="fig">
+        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a vessel approaching a berth with a constrained approach angle">
+          <path class="hair" d="M30 120 L190 42"/>
+          <path class="hair" d="M190 42 L190 120"/>
+          <path class="stroke" d="M30 122 C 78 118, 116 92, 150 62 S 178 44, 188 42"/>
+          <path class="hot" d="M168 55 A 26 26 0 0 1 190 68"/>
+          <path class="fill-sea" d="M24 116 l14 5 -14 5 4 -5 z"/>
+          <rect x="182" y="34" width="16" height="16" class="hot"/>
+          <text x="150" y="84">γ*</text>
+          <text x="36" y="140">vessel</text>
+          <text x="163" y="27">berth</text>
+        </svg>
+        <figcaption>Approach-angle constrained terminal geometry</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow">Papers in this thread</p>
+    <h2 class="h2">Related publications</h2>
+    <ul class="pubs" style="margin-top:22px">
+      <li class="card pub"><span class="pub-id c">C6</span><div>
+        <h3>True-Proportional-Navigation based Time Constrained Guidance of Unmanned Surface Vessel</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">American Control Conference · Denver, USA · 2025</p>
+        <div class="meta"><span class="status pub-ok">Published</span></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id c">C5</span><div>
+        <h3>Approach Angle Constrained Guidance Strategy of Autonomous Surface Vessel</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">American Control Conference · Denver, USA · 2025</p>
+        <div class="meta"><span class="status pub-ok">Published</span></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id j">J3</span><div>
+        <h3>True-Proportional-Navigation based Time Constrained Guidance of Unmanned Surface Vessel</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <div class="meta"><span class="status prep">Under preparation</span></div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div>
+      <p class="eyebrow violet">Technical details</p>
+      <h2 class="h2">Model, guidance laws and results</h2>
+    </div>
+    <!--
+      How to write equations on this page:
+        Display equation:  <div class="eq-block">$$ a_M = N V_c \dot{\lambda} $$</div>
+        Inline symbol:     \( \gamma_f \)
+      Write < and > as &lt; and &gt;, and the matrix column separator & as &amp;.
+    -->
+
+    <div class="card"><div class="card-body">
+      <h3>Engagement geometry</h3>
+      <!-- Add the vessel–target kinematics (range, line-of-sight angle, heading) here. -->
+      <p class="placeholder">The engagement model will be added soon.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Approach-angle constrained guidance (C5)</h3>
+      <!-- Add the guidance law and the key result for the approach-angle paper here. -->
+      <p class="placeholder">Details of the approach-angle constrained guidance law will be added soon.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Time-constrained TPN guidance (C6, J3)</h3>
+      <!-- Add the time-to-go estimate, the guidance law and the key result here. -->
+      <p class="placeholder">Details of the time-constrained guidance law will be added soon.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Results</h3>
+      <!-- Add simulation results or figures here (put images in ../assets/research/). -->
+      <p class="placeholder">Simulation results will be added soon.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Interested in this work?</h2>
+    <p>Write to me for a copy of the papers or to discuss guidance for surface vessels.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="mailto:rmverma@iitb.ac.in">Email me</a>
+      <a class="btn btn-ghost" href="../research.html">All research threads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</body>
+</html>

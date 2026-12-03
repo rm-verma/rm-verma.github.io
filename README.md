@@ -15,6 +15,7 @@ Live at <https://rm-verma.github.io>
     honours.html        awards, schools, service, education
     contact.html        email and profile links
     courses/            one page per course, linked from the cards on teaching.html
+    research/           one page per research thread, linked from research.html
     404.html            not-found page
     style.css           all styles, shared by every page
     site.js             mobile menu, scroll reveal, publication tabs
@@ -41,6 +42,15 @@ My role, Resources — each showing a "will be added soon" line. Replace that
 above it shows a ready-made format for a syllabus list or a resource list. Put
 any PDFs (slides, notes) in `assets/courses/` and link them as
 `../assets/courses/file.pdf`.
+
+## Research thread pages
+
+Each thread card on `research.html` opens a page in `research/`
+(`usv-guidance.html`, `barrier-lyapunov.html`, `input-constraints.html`,
+`docking.html`). Equations are rendered with KaTeX: write display equations as
+`<div class="eq-block">$$ ... $$</div>` and inline maths as `\( ... \)`. Inside
+equations, write `<` `>` `&` as `&lt;` `&gt;` `&amp;`. Boxes that still need
+content show a grey "will be added soon" line with a comment above it.
 
 ## Adding images
 

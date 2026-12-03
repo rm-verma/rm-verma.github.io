@@ -329,6 +329,24 @@ strong,b{color:var(--ink);font-weight:600}
 .course-where{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--muted);margin:auto 0 0}
 .course-where svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
+/* ── research thread pages ─────────────────────────────────── */
+.stretched::after{content:"";position:absolute;inset:0;z-index:1}
+.research-card h3 a{color:inherit;text-decoration:none}
+.research-card:hover h3 a{color:var(--blue)}
+.more-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;color:var(--blue);font-size:.95rem}
+.research-card:hover .more-link span{transform:translateX(4px)}
+.more-link span{transition:transform .2s}
+.thread-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+@media (max-width:900px){.thread-top{grid-template-columns:minmax(0,1fr)}}
+.prose{display:grid;gap:20px}
+.prose h3{font-size:1.25rem;margin:0 0 10px}
+.prose p{font-size:1.02rem}
+.eq-block{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:14px 0;overflow-x:auto}
+.sym{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:.95rem}
+.sym li{padding-left:14px;border-left:3px solid var(--blue-100)}
+.src-note{font-size:.9rem;color:var(--muted);margin:14px 0 0}
+.key-list{margin:0;padding-left:1.2em;display:grid;gap:8px}
+
 /* ── individual course pages ───────────────────────────────── */
 .back-link{display:inline-block;font-weight:600;font-size:.95rem;color:var(--blue);text-decoration:none;margin-bottom:18px}
 .back-link:hover{text-decoration:underline}

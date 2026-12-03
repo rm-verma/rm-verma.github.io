@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous docking — Ram Milan Kumar Verma</title>
+<meta name="description" content="Autonomous docking of uncrewed vehicles with stationary and moving docking stations: models, guidance laws and papers by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="author" content="Ram Milan Kumar Verma">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%233b82f6'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%2306b6d4'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%236366f1'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%23d946ef'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../honours.html">Awards</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="../cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="strip"></div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <a class="back-link" href="../research.html">← All research threads</a>
+    <div class="chips"><span class="chip green">Thread D</span><span class="chip">Docking · Rendezvous · Moving target</span></div>
+    <h1>Autonomous docking with <span class="grad">stationary &amp; moving</span> ships</h1>
+    <p class="lead">Bringing an uncrewed vehicle to a docking station at a prescribed approach angle, with range and closing speed going to zero together — first for a fixed station, then for a ship that is itself under way.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap thread-top">
+    <div class="card"><div class="card-body">
+      <p class="eyebrow blue">Overview</p>
+      <h3>Why docking is hard</h3>
+      <p>The hardest version of the problem: the berth itself is under way. Docking becomes a rendezvous with terminal position, heading and relative-velocity conditions all binding at once — and the approach corridor closes as you get near.</p>
+      <p>The 3D docking work treats this as a guidance problem: the vehicle must align its velocity with a desired approach direction defined in the docking-station frame and reduce its speed to near zero without colliding. The strategy is a finite-time sliding-mode law built on range and line-of-sight kinematics, validated in MATLAB simulations.</p>
+    </div></div>
+    <figure class="card" style="margin:0">
+      <div class="fig">
+        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: an unmanned vessel converging alongside a moving ship to dock">
+          <path class="hair" d="M18 44 C 80 44, 150 52, 206 62"/>
+          <path class="stroke" d="M16 40 h44 l10 11 -10 11 h-44 z"/>
+          <path class="stroke" d="M150 52 h46 l12 12 -12 12 h-46 z"/>
+          <path class="hot" d="M26 126 C 76 122, 108 104, 136 82 S 160 66, 176 64" stroke-dasharray="5 4"/>
+          <path class="fill-hot" d="M172 60 l12 4 -12 4 3 -4 z"/>
+          <text x="20" y="141">USV</text>
+          <text x="156" y="104">moving ship</text>
+        </svg>
+        <figcaption>Rendezvous with a non-stationary berth</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow">Papers in this thread</p>
+    <h2 class="h2">Related publications</h2>
+    <ul class="pubs" style="margin-top:22px">
+      <li class="card pub"><span class="pub-id j">J4</span><div>
+        <h3>Autonomous Docking of Uncrewed Surface Vessel with Stationary and Moving Ships</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">AIAA Journal of Guidance, Control, and Dynamics · Nov 2025</p>
+        <div class="meta"><span class="status pub-ok">Published</span><a class="link-pill" href="https://arc.aiaa.org/doi/full/10.2514/1.G009394" target="_blank" rel="noopener">DOI 10.2514/1.G009394 ↗</a></div>
+      </div></li>
+      <li class="card pub"><span class="pub-id a">arXiv</span><div>
+        <h3>Docking of Autonomous Vehicles with a Stationary Docking Station in 3D Space</h3>
+        <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
+        <p class="venue">arXiv:2607.02478 · 2026</p>
+        <div class="meta"><span class="status pre">Preprint</span><a class="link-pill" href="https://arxiv.org/abs/2607.02478" target="_blank" rel="noopener">arXiv ↗</a></div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div>
+      <p class="eyebrow violet">Docking in 3D space</p>
+      <h2 class="h2">Model, guidance law and guarantees</h2>
+      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2607.02478" target="_blank" rel="noopener">arXiv:2607.02478</a>. See the paper for the full derivation, the expressions for \(\mathcal{F}\) and \(\mathcal{G}\), and simulation results.</p>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <h3>Problem</h3>
+      <p>The vehicle must reach the docking station (DS) at a prespecified approach angle \((\psi_{app}, \theta_{app})\) — azimuth and elevation of the vehicle frame relative to the DS frame — while its speed goes to near zero. Docking requires the velocity to align with the approach direction in the DS frame, and the range \(R\) and its rate \(\dot R\) to go to zero simultaneously.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Range and line-of-sight kinematics</h3>
+      <div class="eq-block">
+        $$\dot{R} = -V_U \cos\theta_U \cos\psi_U,\qquad R\dot{\theta} = -V_U \sin\theta_U,\qquad R\cos\theta\,\dot{\psi} = -V_U \cos\theta_U \sin\psi_U$$
+        $$\dot{\theta}_U = \frac{a_{U_z}}{V_U} - \dot{\psi}\sin\theta\sin\psi_U - \dot{\theta}\cos\psi_U$$
+        $$\dot{\psi}_U = \frac{a_{U_y}}{V_U\cos\theta_U} + \dot{\psi}\tan\theta_U\cos\psi_U\sin\theta - \dot{\psi}\cos\theta - \dot{\theta}\tan\theta_U\sin\psi_U,\qquad a_{U_x} = \dot{V}_U$$
+      </div>
+      <ul class="sym">
+        <li>\(R\) — range to the docking station; \(V_U\) — vehicle speed</li>
+        <li>\((\theta, \psi)\) — line-of-sight elevation and azimuth</li>
+        <li>\((\theta_U, \psi_U)\) — elevation and azimuth of the velocity relative to the line of sight</li>
+        <li>\(\mathcal{U} = [a_{U_x}\; a_{U_y}\; a_{U_z}]^\top\) — control acceleration in the vehicle frame</li>
+      </ul>
+      <p class="src-note">Differentiating once more gives relative-degree-two dynamics of the form \(\ddot{R} = f_R + g_{R_1}\dot{V}_U + g_{R_2}a_{U_y} + g_{R_3}a_{U_z}\), and similarly for \(\ddot\theta\) and \(\ddot\psi\).</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Finite-time sliding-mode guidance</h3>
+      <p>Sliding surfaces on range and the two line-of-sight angles, where \(\theta_F, \psi_F\) are the desired final angles (equal to the approach angles for a stationary station):</p>
+      <div class="eq-block">
+        $$\mathcal{S} = \begin{bmatrix} \dot{R} + k_R R \\ \dot{\theta} + k_\theta(\theta - \theta_F) \\ \dot{\psi} + k_\psi(\psi - \psi_F) \end{bmatrix}$$
+      </div>
+      <p>Control input:</p>
+      <div class="eq-block">
+        $$\mathcal{U} = -\mathcal{G}^{-1}\mathcal{F} - \mathcal{G}^{-1}\begin{bmatrix} \tilde{M}_R|\mathcal{S}_R|^\alpha\,\mathrm{sign}(\mathcal{S}_R) + N_R\mathcal{S}_R \\ \tilde{M}_\theta|\mathcal{S}_\theta|^\alpha\,\mathrm{sign}(\mathcal{S}_\theta) + N_\theta\mathcal{S}_\theta \\ \tilde{M}_\psi|\mathcal{S}_\psi|^\alpha\,\mathrm{sign}(\mathcal{S}_\psi) + N_\psi\mathcal{S}_\psi \end{bmatrix},\qquad 0 &lt; \alpha &lt; 1,\;\; \tilde{M}_i, N_i &gt; 0$$
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Guarantees</h3>
+      <p>With \(\mathcal{W} = \tfrac{1}{2}\mathcal{S}^\top\mathcal{S}\), the law gives</p>
+      <div class="eq-block">
+        $$\dot{\mathcal{W}} = -\sum_i\left(\tilde{M}_i|\mathcal{S}_i|^{\alpha+1} + N_i\mathcal{S}_i^2\right)$$
+      </div>
+      <p>so the sliding surfaces are reached in finite time, bounded by</p>
+      <div class="eq-block">
+        $$T \le \frac{1}{k_1(1-\gamma)}\ln\!\left(1 + \frac{k_1}{k_2}\mathcal{W}^{1-\gamma}(0)\right),\qquad k_1 = 2\min_i N_i,\;\; k_2 = 2^{\frac{\alpha+1}{2}}\min_i\tilde{M}_i,\;\; \gamma = \frac{\alpha+1}{2}$$
+      </div>
+      <p>On the surfaces the reduced dynamics decay exponentially, \(z(t) = z(0)e^{-k_i t}\), so \(R \to 0\), \(\theta \to \theta_F\) and \(\psi \to \psi_F\): the vehicle arrives at the station along the required approach direction.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Docking with moving ships (J4)</h3>
+      <!-- Add a summary of the AIAA JGCD paper here: model of the moving ship, guidance law, key result, figures. -->
+      <p class="placeholder">A summary of the journal paper on docking with moving ships will be added soon.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Read the full papers</h2>
+    <p>Derivations, proofs and simulation results are in the publications.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="https://arxiv.org/abs/2607.02478" target="_blank" rel="noopener">arXiv preprint</a>
+      <a class="btn btn-ghost" href="../research.html">All research threads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</body>
+</html>
