@@ -14,6 +14,7 @@ Live at <https://rm-verma.github.io>
     teaching.html       teaching assistantships, workshops, mentoring
     honours.html        awards, schools, service, education
     contact.html        email and profile links
+    courses/            one page per course, linked from the cards on teaching.html
     404.html            not-found page
     style.css           all styles, shared by every page
     site.js             mobile menu, scroll reveal, publication tabs
@@ -30,6 +31,16 @@ redeploys within a minute or two.
 - The navigation bar is repeated in every page; when adding a page, copy the
   `<header>` block and move `aria-current="page"` to the new link.
 - The blue "New" announcement bar is at the top of `index.html`.
+
+## Course pages
+
+Each course card on `teaching.html` opens a page in `courses/` (for example
+`courses/ae686.html`). Every page has four boxes — About the course, Syllabus,
+My role, Resources — each showing a "will be added soon" line. Replace that
+`<p class="placeholder">…</p>` line with your own content; an HTML comment just
+above it shows a ready-made format for a syllabus list or a resource list. Put
+any PDFs (slides, notes) in `assets/courses/` and link them as
+`../assets/courses/file.pdf`.
 
 ## Adding images
 
