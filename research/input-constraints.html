@@ -78,20 +78,71 @@
   </div>
 </section>
 
-<section class="section soft">
+<section class="section soft" id="tracking-animation">
+  <div class="wrap">
+    <p class="eyebrow violet">See it in motion</p>
+    <h2 class="h2">Tracking with limited thrusters, replayed</h2>
+    <p class="intro">The MATLAB simulations behind the IEEE JOE paper's figures, replayed on a scaled CyberShip II. The dashed outline is where the reference wants the vessel to be; the charts show every actuator staying inside its band — or, for the methods that ignore the limits, leaving it. Plan view, North up.</p>
+    <div class="card anim-card">
+      <div class="anim-stage flat" id="trkScene" data-src="data/joe-tracking.json" role="img" aria-label="Plan-view replay: surface vessels converging onto a reference trajectory while their thrust stays within actuator limits"></div>
+      <div class="anim-legend" id="trkLegend">Loading the simulation data…</div>
+      <div class="anim-controls">
+        <div class="anim-buttons">
+          <button class="btn btn-primary btn-sm" type="button" id="trkPlay">Play</button>
+          <button class="btn btn-outline btn-sm" type="button" id="trkReplay">Replay</button>
+        </div>
+        <label>Scenario
+          <select id="trkScenario">
+            <option value="s1" selected>Asymmetric limits · ellipse (Fig. 3)</option>
+            <option value="s2">Asymmetric limits · figure-eight (Fig. 4)</option>
+            <option value="s3">Asymmetric limits · comparison of methods (Fig. 6)</option>
+            <option value="s4">Magnitude and rate limits · ellipse (Fig. 7)</option>
+            <option value="s5">Magnitude and rate limits · figure-eight (Fig. 9)</option>
+            <option value="s6">Magnitude and rate limits · comparison (Fig. 11)</option>
+          </select>
+        </label>
+        <div class="anim-custom" id="trkShowWrap" hidden>
+          <label>Actuator charts
+            <select id="trkShow">
+              <option value="force" selected>Force and moment</option>
+              <option value="rate">Rate of change</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="anim-stats" aria-live="off">
+        <div><span>Time</span><b id="trkT">0.0 s</b></div>
+        <div><span>Position error</span><b id="trkE">–</b></div>
+        <div><span>Heading error</span><b id="trkEpsi">–</b></div>
+        <div><span>Inputs within limits</span><b id="trkOk">–</b></div>
+      </div>
+      <div class="anim-charts">
+        <figure><canvas id="trkChartE"></canvas><figcaption>Position error \(\sqrt{z_{11}^2 + z_{12}^2}\) (m) vs time</figcaption></figure>
+        <figure><canvas id="trkChart1"></canvas><figcaption id="trkCap1">Surge force</figcaption></figure>
+        <figure><canvas id="trkChart2"></canvas><figcaption id="trkCap2">Sway force</figcaption></figure>
+        <figure><canvas id="trkChart3"></canvas><figcaption id="trkCap3">Yaw moment</figcaption></figure>
+      </div>
+      <p class="src-note anim-note">Replayed from the saved MATLAB runs used for Figs. 3, 4, 6, 7, 9 and 11, sampled every 0.05 s for the first 10 s and every 0.25–0.5 s after that. Readouts are for the first vessel in the legend; the shaded band on each actuator chart is the allowed range, and curves that leave it are clipped at the chart edge. Playback is compressed to about 25 s.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="joe-details">
   <div class="wrap prose">
     <div>
       <p class="eyebrow violet">Technical details</p>
-      <h2 class="h2">Model, actuator model and observer</h2>
-      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv:2506.17005</a>. See the paper for the full backstepping design, stability proofs and simulation results.</p>
+      <h2 class="h2">Model, actuator models, controllers and results</h2>
+      <p class="intro" style="margin-bottom:0">From Verma, Kumar &amp; Arya, “Trajectory Tracking Control With Constrained Input Magnitude and Rate in the Presence of Disturbances”, <i>IEEE Journal of Oceanic Engineering</i>, 2026 (DOI 10.1109/JOE.2026.3742980, in press). An earlier version is on <a href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv:2506.17005</a>. Equation numbers refer to the journal paper.</p>
     </div>
 
     <div class="card"><div class="card-body">
       <h3>Problem</h3>
-      <p>For a fully actuated surface vessel with an unknown, time-varying disturbance \(\boldsymbol b(t)\), make the position and heading \(\boldsymbol\eta(t)\) track a smooth reference \(\boldsymbol\eta_d(t)\) while every actuator stays within asymmetric magnitude bounds — and, in the second problem, within rate bounds too — with all closed-loop signals bounded:</p>
-      <div class="eq-block">
-        $$-\tau_{im} &lt; \tau_i &lt; \tau_{iM},\qquad -\tau_{idM} &lt; \dot\tau_i &lt; \tau_{idM}$$
-      </div>
+      <p>A fully actuated surface vessel with known parameters is disturbed by an unknown, time-varying \(\boldsymbol b(t)\) whose rate is bounded, \(\|\dot{\boldsymbol b}\| \le b_M\). The position and heading \(\boldsymbol\eta(t)\) must track a smooth reference \(\boldsymbol\eta_d(t)\), with all closed-loop signals bounded, under two kinds of actuator limit:</p>
+      <ul class="key-list">
+        <li><b>Problem 1 — asymmetric magnitude limits:</b> \(-\tau_{im} &lt; \tau_i &lt; \tau_{iM}\), with different forward and reverse capability on each actuator, so that \(\|\boldsymbol\eta - \boldsymbol\eta_d\| \le \delta_1\) as \(t \to \infty\).</li>
+        <li><b>Problem 2 — magnitude and rate limits:</b> \(-\tau_{iM} &lt; \tau_i &lt; \tau_{iM}\) and \(-\tau_{idM} &lt; \dot\tau_i &lt; \tau_{idM}\), so that \(\|\boldsymbol\eta - \boldsymbol\eta_d\| \le \delta_2\) as \(t \to \infty\).</li>
+      </ul>
+      <p style="margin-top:12px">The design is fully nonlinear — no linearisation — so it holds for large deviations from the reference.</p>
     </div></div>
 
     <div class="card"><div class="card-body">
@@ -103,59 +154,128 @@
         $$m_{11}=m-X_{\dot u},\quad m_{22}=m-Y_{\dot v},\quad m_{33}=I_z-N_{\dot r},\quad m_{23}=mx_g-Y_{\dot r},\quad m_{32}=mx_g-N_{\dot v}$$
       </div>
       <ul class="sym">
-        <li>\(\boldsymbol\eta = [x,\, y,\, \psi]^\top\) — Earth-fixed position and heading</li>
+        <li>\(\boldsymbol\eta = [x,\, y,\, \psi]^\top\) — Earth-fixed position (North, East) and heading</li>
         <li>\(\boldsymbol\nu = [u,\, v,\, r]^\top\) — body-fixed surge, sway and yaw rate</li>
-        <li>\(\boldsymbol\tau\) — control forces and moment; \(\boldsymbol b\) — wind, wave and current disturbance</li>
-        <li>\(m\), \(I_z\), \(x_g\) — mass, yaw inertia, centre offset; \(X, Y, N\) — hydrodynamic derivatives</li>
+        <li>\(\boldsymbol\tau = [\tau_x,\, \tau_y,\, \tau_\psi]^\top\) — surge force, sway force and yaw moment; \(\boldsymbol b\) — wind, wave and current disturbance</li>
+        <li>\(m\), \(I_z\), \(x_g\) — mass, yaw inertia, centre offset; \(X, Y, N\) — hydrodynamic derivatives (SNAME)</li>
       </ul>
-    </div></div>
-
-    <div class="card"><div class="card-body">
-      <h3>Smooth asymmetric saturation model</h3>
-      <p>The controller's command \(\boldsymbol\tau_c\) passes through a smooth actuator model whose output \(\boldsymbol\tau\) stays inside the bounds:</p>
-      <div class="eq-block">
-        $$\dot{\boldsymbol{\zeta}}=\boldsymbol{Q}(\boldsymbol{I}-\boldsymbol{G}_M)\boldsymbol{\tau}_c-\boldsymbol{\rho}\boldsymbol{\zeta}+(\boldsymbol{I}-\boldsymbol{Q})(\boldsymbol{I}-\boldsymbol{G}_m)\boldsymbol{\tau}_c,\qquad \boldsymbol{\zeta}(0)=\boldsymbol{0},\qquad \boldsymbol{\tau}=\boldsymbol{\zeta}$$
-      </div>
-      <ul class="sym">
-        <li>\(g_{iM} = (\tau_i/\tau_{iM})^n\), \(g_{im} = (\tau_i/\tau_{im})^n\), with \(n \ge 2\) even</li>
-        <li>\(q_i = 1\) if \(\zeta_i &gt; 0\), otherwise \(0\); \(\boldsymbol\rho = \mathrm{diag}(\rho_i) &gt; 0\)</li>
-      </ul>
-      <p style="margin-top:14px">For a bounded command \(\|\boldsymbol\tau_c\| \le \tau_{cM}\), the actuator output stays strictly inside its limits:</p>
-      <div class="eq-block">
-        $$\tau_{i0M}=\tau_{iM}\left[\frac{\tau_{cM}}{\tau_{cM}+\rho_i\tau_{iM}}\right]^{1/n} &lt; \tau_{iM},\qquad \tau_{i0m}=\tau_{im}\left[\frac{\tau_{cM}}{\tau_{cM}-\rho_i\tau_{im}}\right]^{1/n} &lt; \tau_{im}$$
-      </div>
     </div></div>
 
     <div class="card"><div class="card-body">
       <h3>Disturbance observer</h3>
       <div class="eq-block">
-        $$\hat{\boldsymbol b} = \boldsymbol z + \boldsymbol K_0\boldsymbol M\boldsymbol\nu,\qquad \dot{\boldsymbol z} = -\boldsymbol K_0\boldsymbol z - \boldsymbol K_0\left[\boldsymbol\tau - \boldsymbol C\boldsymbol\nu - \boldsymbol D\boldsymbol\nu + \boldsymbol K_0\boldsymbol M\boldsymbol\nu\right]$$
+        $$\hat{\boldsymbol b} = \boldsymbol z + \boldsymbol K_0\boldsymbol M\boldsymbol\nu,\qquad \dot{\boldsymbol z} = -\boldsymbol K_0\boldsymbol z - \boldsymbol K_0\left[\boldsymbol\tau - \boldsymbol C(\boldsymbol\nu)\boldsymbol\nu - \boldsymbol D(\boldsymbol\nu)\boldsymbol\nu + \boldsymbol K_0\boldsymbol M\boldsymbol\nu\right]$$
       </div>
-      <p>The estimation error obeys \(\dot{\boldsymbol b}_e = \dot{\boldsymbol b} - \boldsymbol K_0\boldsymbol b_e\), so \(\|\boldsymbol b_e\|\) converges to a ball whose size shrinks as the observer gain \(\boldsymbol K_0\) grows.</p>
+      <p>The estimation error \(\boldsymbol b_e = \boldsymbol b - \hat{\boldsymbol b}\) obeys \(\dot{\boldsymbol b}_e = \dot{\boldsymbol b} - \boldsymbol K_0\boldsymbol b_e\), so it converges exponentially to a ball of radius \(\sqrt{b_M^2/[8\varepsilon_1(\lambda_{\min}(\boldsymbol K_0) - \varepsilon_1)]}\), which shrinks as the observer gain \(\boldsymbol K_0\) grows. The estimate \(\hat{\boldsymbol b}\) is fed into the control law.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Smooth asymmetric saturation model (Theorem 1)</h3>
+      <p>Instead of clipping the command, the vessel dynamics are augmented with a smooth actuator model. The controller designs its input \(\boldsymbol\tau_c\); the model output \(\boldsymbol\tau\) is what the actuators apply:</p>
+      <div class="eq-block">
+        $$\dot{\boldsymbol{\zeta}}=\boldsymbol{Q}(\boldsymbol{I}-\boldsymbol{G}_M)\boldsymbol{\tau}_c-\boldsymbol{\rho}\boldsymbol{\zeta}+(\boldsymbol{I}-\boldsymbol{Q})(\boldsymbol{I}-\boldsymbol{G}_m)\boldsymbol{\tau}_c,\qquad \boldsymbol{\zeta}(0)=\boldsymbol{0},\qquad \boldsymbol{\tau}=\boldsymbol{\zeta}$$
+      </div>
+      <ul class="sym">
+        <li>\(g_{iM} = (\tau_i/\tau_{iM})^n\), \(g_{im} = (\tau_i/\tau_{im})^n\), with \(n \ge 2\) even</li>
+        <li>\(q_i = 1\) if \(\zeta_i &gt; 0\), otherwise \(0\) — switches between the forward and reverse limit; \(\boldsymbol\rho = \mathrm{diag}(\rho_i) &gt; 0\)</li>
+      </ul>
+      <p style="margin-top:14px">If the command stays bounded, \(\|\boldsymbol\tau_c\| \le \tau_{cM}\), every actuator output stays strictly inside its limits, \(-\tau_{i0m} \le \tau_i(t) \le \tau_{i0M}\), with</p>
+      <div class="eq-block">
+        $$\tau_{i0M}=\tau_{iM}\left[\frac{\tau_{cM}}{\tau_{cM}+\rho_i\tau_{iM}}\right]^{1/n} &lt; \tau_{iM},\qquad \tau_{i0m}=\tau_{im}\left[\frac{\tau_{cM}}{\tau_{cM}-\rho_i\tau_{im}}\right]^{1/n} &lt; \tau_{im}$$
+      </div>
+      <p>The augmented system is affine in \(\boldsymbol\tau_c\), which turns the constrained-input problem into an unconstrained one that backstepping can handle directly — unlike tanh, sigmoid or error-function saturation models, which are non-affine.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Controller for asymmetric magnitude limits (Theorem 2)</h3>
+      <p>Backstepping through three error variables — tracking error, velocity error and actuator error:</p>
+      <div class="eq-block">
+        $$\boldsymbol z_1 = \boldsymbol\eta - \boldsymbol\eta_d,\qquad \boldsymbol z_2 = \boldsymbol\nu - \boldsymbol\alpha_1,\qquad \boldsymbol z_3 = \boldsymbol\tau - \boldsymbol\alpha_2$$
+        $$\boldsymbol\alpha_1 = \boldsymbol J(\psi)^\top\left(\dot{\boldsymbol\eta}_d - \boldsymbol K_1\boldsymbol z_1\right),\qquad \boldsymbol\alpha_2 = \boldsymbol C(\boldsymbol\nu)\boldsymbol\nu + \boldsymbol D(\boldsymbol\nu)\boldsymbol\nu + \boldsymbol M\dot{\boldsymbol\alpha}_1 - \boldsymbol K_2\boldsymbol z_2 - \boldsymbol J^\top\boldsymbol z_1 - \hat{\boldsymbol b}$$
+        $$\boldsymbol\tau_c = \left[\boldsymbol Q(\boldsymbol I - \boldsymbol G_M) + (\boldsymbol I - \boldsymbol Q)(\boldsymbol I - \boldsymbol G_m)\right]^{-1}\left(\boldsymbol\rho\boldsymbol\tau + \dot{\boldsymbol\alpha}_2\right) - \boldsymbol K_3\boldsymbol z_3 - \boldsymbol z_2$$
+      </div>
+      <p>With \(V_3 = \tfrac12\boldsymbol z_1^\top\boldsymbol z_1 + \tfrac12\boldsymbol z_2^\top\boldsymbol M\boldsymbol z_2 + \tfrac12\boldsymbol b_e^\top\boldsymbol b_e + \tfrac12\boldsymbol z_3^\top\boldsymbol z_3\),</p>
+      <div class="eq-block">
+        $$\dot V_3 \le -2a_1V_3 + \frac{b_M^2}{4\varepsilon_1}\quad\Rightarrow\quad V_3(t) \le \frac{b_M^2}{8a_1\varepsilon_1} + \left(V_3(0) - \frac{b_M^2}{8a_1\varepsilon_1}\right)e^{-2a_1t}$$
+      </div>
+      <p>so the errors are globally ultimately bounded and converge exponentially to a ball of radius \(\delta_1 = b_M^2/(8a_1\varepsilon_1)\), where \(a_1\) is the smallest of the gain-dependent rates. With no disturbance, or a constant one, the convergence is exponential to zero. The actuator limits hold at all times by Theorem 1.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Magnitude and rate saturation model (Theorem 3)</h3>
+      <p>For limited actuator bandwidth, a second smooth stage bounds the rate. The controller now designs \(\boldsymbol\tau_d\):</p>
+      <div class="eq-block">
+        $$\dot{\boldsymbol\zeta} = (\boldsymbol I - \boldsymbol G_1)\boldsymbol\tau_c - \boldsymbol\rho_1\frac{\boldsymbol\tau_{dM}}{\boldsymbol\tau_M}\boldsymbol\zeta,\quad \boldsymbol\zeta(0) = \boldsymbol 0,\quad \boldsymbol\tau = \boldsymbol\zeta;\qquad \dot{\boldsymbol\tau}_c = (\boldsymbol I - \boldsymbol G_2)\boldsymbol\tau_d - \boldsymbol\rho_2\boldsymbol\tau_c,\quad \boldsymbol\tau_c(0) = \boldsymbol 0$$
+      </div>
+      <ul class="sym">
+        <li>\(g_{1i} = (\zeta_i/\tau_{iM})^n\), \(g_{2i} = \tau_{ci}^n/[(1-\rho_{1i})\tau_{idM}]^n\), with \(n \ge 2\) even</li>
+        <li>\(0 &lt; \rho_{1i} &lt; 1\), \(\rho_{2i} &gt; 0\)</li>
+      </ul>
+      <p style="margin-top:14px">If \(\|\boldsymbol\tau_d(t)\| &lt; T_M\), then \(|\tau_i(t)| &lt; \tau_{iM}\) and \(|\dot\tau_i(t)| &lt; \tau_{idM}\) for all time, with the internal state bounded by</p>
+      <div class="eq-block">
+        $$|\tau_{ci}(t)| \le \tau_{c0i} = \left[\frac{T_M}{T_M + \rho_{2i}(1-\rho_{1i})\tau_{idM}}\right]^{1/n}(1-\rho_{1i})\tau_{idM}$$
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Controller for magnitude and rate limits (Theorem 4)</h3>
+      <p>One more backstepping step, through the rate stage:</p>
+      <div class="eq-block">
+        $$\boldsymbol z_4 = \boldsymbol\tau_c - \boldsymbol\alpha_3,\qquad \boldsymbol\alpha_3 = (\boldsymbol I - \boldsymbol G_1)^{-1}\left(\boldsymbol\rho_1\frac{\boldsymbol\tau_{dM}}{\boldsymbol\tau_M}\boldsymbol\zeta + \dot{\boldsymbol\alpha}_2 - \boldsymbol K_3\boldsymbol z_3 - \boldsymbol z_2\right)$$
+        $$\boldsymbol\tau_d = (\boldsymbol I - \boldsymbol G_2)^{-1}\left[\boldsymbol\rho_2\boldsymbol\tau_c + \dot{\boldsymbol\alpha}_3 - \boldsymbol K_4\boldsymbol z_4 - (\boldsymbol I - \boldsymbol G_1)\boldsymbol z_3\right]$$
+      </div>
+      <p>With \(V_4 = V_3 + \tfrac12\boldsymbol z_4^\top\boldsymbol z_4\), the same argument gives \(\dot V_4 \le -2a_2V_4 + b_M^2/(4\varepsilon_1)\): the tracking errors converge exponentially to a ball of radius \(\delta_2 = b_M^2/(8a_2\varepsilon_1)\), while both the magnitude and the rate limits are met at all times.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Simulations</h3>
+      <p>Validated in MATLAB on a scaled model of CyberShip II (23.8 kg; two main propellers and two rudders aft, one bow thruster), under a time-varying disturbance \(\boldsymbol b(t)\) with constant and sinusoidal parts, tracking an ellipse \(x_d = 4\sin(0.02t)\), \(y_d = 2.5(1 - \cos(0.02t))\), \(\psi_d = 0.02\sin(0.02t)\) and a figure-eight \(x_d = 4(\cos(0.05t) - 1)\), \(y_d = 2.5\sin(0.1t)\), \(\psi_d = \pi\sin(0.02t)\) from three starting positions each, starting at rest.</p>
+      <ul class="key-list">
+        <li><b>Asymmetric magnitude limits (Figs. 3–6):</b> surge −4 to 5 N, sway −4 to 4.5 N, yaw −3 to 4 N·m; \(\boldsymbol K_1 = \mathrm{diag}(5, 10, 5)\), \(\boldsymbol K_2 = \mathrm{diag}(30, 20, 5)\), \(\boldsymbol K_3 = \mathrm{diag}(0.5, 0.7, 1)\), \(\boldsymbol\rho = \mathrm{diag}(0.5, 0.5, 0.5)\), \(\tau_{cM} = 50\), \(n = 2\). The vessel converges onto both references from all starts, the inputs never leave their bounds, and the observer tracks the disturbance. Without the saturation model the sway demand exceeds its limit.</li>
+        <li><b>Magnitude and rate limits (Figs. 7–12):</b> ±5 in each channel with rates up to ±4 per second; \(\boldsymbol K_1 = \mathrm{diag}(0.02, 0.02, 0.5)\), \(\boldsymbol K_2 = \mathrm{diag}(2, 3, 50)\), \(\boldsymbol K_3 = \mathrm{diag}(2, 1, 5)\), \(\boldsymbol K_4 = \mathrm{diag}(0.2, 0.5, 1)\), \(\boldsymbol\rho_1 = 0.02\boldsymbol I\), \(\boldsymbol\rho_2 = 2\boldsymbol I\). Tracking is maintained and \(\dot\tau_i\) stays strictly inside its bounds; clipping the command instead (“ad hoc”) forces a longer path.</li>
+      </ul>
+      <p style="margin-top:14px">Comparison on the figure-eight under asymmetric magnitude limits (Table III):</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th rowspan="2">Method</th><th colspan="2">RMSE</th><th colspan="2">IAE</th><th rowspan="2">Control effort</th></tr>
+            <tr><th>\(e_{dist}\) (m)</th><th>\(e_\psi\) (rad)</th><th>\(e_{dist}\) (m)</th><th>\(e_\psi\) (rad)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Unbounded (no limits)</td><td>0.070</td><td>0.001</td><td>1.075</td><td>0.063</td><td>102.370</td></tr>
+            <tr><td>Ad hoc clipping</td><td>0.137</td><td>0.009</td><td>3.958</td><td>0.390</td><td>24.116</td></tr>
+            <tr class="hl"><td>Proposed</td><td>0.153</td><td>0.004</td><td>4.669</td><td>0.135</td><td>22.523</td></tr>
+            <tr><td>Zhu and Du</td><td>0.168</td><td>0.011</td><td>13.113</td><td>1.114</td><td>23.195</td></tr>
+            <tr><td>Basnet et al.</td><td>0.590</td><td>0.216</td><td>32.462</td><td>10.362</td><td>99.162</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">Control effort \(\mathcal U_{net} = \sqrt{\sum_i \int \tau_i^2\,dt}\); \(e_{dist} = \sqrt{z_{11}^2 + z_{12}^2}\), \(e_\psi = z_{13}\). The unbounded controller asks for several times the available input; the proposed law gives the lowest control effort and lower heading errors than ad hoc clipping, with a stability guarantee under the limits.</p>
     </div></div>
 
     <div class="card"><div class="card-body">
       <h3>Main results</h3>
       <ul class="key-list">
-        <li>Lyapunov-based nonlinear feedback controllers that account for both magnitude and rate limits of the actuators.</li>
-        <li>Stability of the closed loop, with the actuator bounds respected at all times when the initial actuator values lie within their limits.</li>
-        <li>Limits can be asymmetric and different for each actuator — no assumption of equally capable thrusters.</li>
-        <li>Validated in simulation on several reference trajectories and initial conditions.</li>
+        <li>A smooth input saturation model that keeps the system affine in the model input, so Lyapunov backstepping applies directly.</li>
+        <li>Asymmetric, per-actuator limits — for thrusters with different forward and reverse capability, or degraded by wear or faults.</li>
+        <li>A second design that also bounds the input rate, for actuators with limited bandwidth.</li>
+        <li>A disturbance observer for unknown, bounded, time-varying disturbances; stability is proved under the input constraints, and the limits hold at all times.</li>
+        <li>Smoother control profiles without the corner points that clipping produces.</li>
       </ul>
     </div></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section soft">
   <div class="wrap">
     <p class="eyebrow">Papers in this thread</p>
     <h2 class="h2">Related publications</h2>
     <ul class="pubs" style="margin-top:22px">
       <li class="card pub"><span class="pub-id j">J2</span><div>
-        <h3>Trajectory Tracking Control of Surface Vessels with Constrained Input Magnitude and Rate in the Presence of Disturbances</h3>
+        <h3>Trajectory Tracking Control With Constrained Input Magnitude and Rate in the Presence of Disturbances</h3>
         <p class="authors"><b>R. M. K. Verma</b>, S. R. Kumar, H. Arya</p>
-        <p class="venue">IEEE Journal of Oceanic Engineering</p>
-        <div class="meta"><span class="status acc">Accepted</span></div>
+        <p class="venue">IEEE Journal of Oceanic Engineering · 2026 · accepted 13 Sep 2026</p>
+        <div class="meta"><span class="status acc">Accepted · in press</span><span class="link-pill">DOI 10.1109/JOE.2026.3742980</span><a class="link-pill" href="#joe-details">Details ↑</a></div>
       </div></li>
       <li class="card pub"><span class="pub-id c">C3</span><div>
         <h3>Trajectory Tracking Control of Surface Vessels With Constrained Input in the Presence of Disturbances</h3>
@@ -181,7 +301,7 @@
 <section class="cta-band">
   <div class="wrap">
     <h2>Read the full paper</h2>
-    <p>The full backstepping design, proofs and simulation results are in the preprint.</p>
+    <p>The full backstepping design, proofs and simulation results are in the IEEE JOE paper (in press) and its preprint.</p>
     <div class="ctas">
       <a class="btn btn-white" href="https://arxiv.org/abs/2506.17005" target="_blank" rel="noopener">arXiv preprint</a>
       <a class="btn btn-ghost" href="../research.html">All research threads</a>
@@ -206,6 +326,7 @@
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="joe-tracking-anim.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 </body>

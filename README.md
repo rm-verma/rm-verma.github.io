@@ -52,6 +52,12 @@ Each thread card on `research.html` opens a page in `research/`
 equations, write `<` `>` `&` as `&lt;` `&gt;` `&amp;`. Boxes that still need
 content show a grey "will be added soon" line with a comment above it.
 
+`input-constraints.html` replays the IEEE JOE paper's MATLAB runs with
+`research/joe-tracking-anim.js`. The data lives in
+`research/data/joe-tracking.json` (exported from the saved workspaces in the
+paper's `ws_variables` folder) and is loaded only when the animation scrolls
+into view.
+
 ## Adding images
 
 | File           | Ratio | Used for                                       |
