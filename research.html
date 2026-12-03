@@ -4,148 +4,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research — Ram Milan Kumar Verma</title>
-<meta name="description" content="Research on guidance and control of autonomous surface vessels, UAVs, and underwater vehicles by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="description" content="Research on guidance and control of autonomous surface vessels, UAVs and underwater vehicles by Ram Milan Kumar Verma, IIT Bombay.">
 <meta name="author" content="Ram Milan Kumar Verma">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M4 20c4-6 8 6 12 0s8-6 12 0' stroke='%231e95fd' fill='none' stroke-width='1.6'/%3E%3Cpath d='M4 25c4-6 8 6 12 0s8-6 12 0' stroke='%231e95fd' fill='none' stroke-width='1' opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3.2' stroke='%230d56c9' fill='none' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%231a6fe0'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%23e5484d'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%23f5a524'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%231f9d63'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="pgbar" id="pgbar" aria-hidden="true"></div>
-<nav class="topnav" id="topnav" aria-label="Main navigation">
-  <div class="tnav">
-    <a class="tnav-brand" href="index.html">Ram Milan Kumar Verma</a>
-    <ul class="tnav-links" id="tnavLinks">
-      <li><a href="index.html">About</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="publications.html">Papers</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="honours.html">Honours</a></li>
-      <li><a href="beyond.html">Beyond</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="tnav-right">
-      <button class="tnav-theme" id="themeBtn" type="button">Day / Night</button>
-      <button class="tnav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
-    </div>
-  </div>
-</nav>
 <a class="skip" href="#main">Skip to content</a>
-<svg class="grain" aria-hidden="true"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gr)" opacity=".5"/></svg>
 
-<header class="page-header">
-  <div class="shell">
-    <span class="pg-breadcrumb">Lines of active inquiry · 2023 – present</span>
-    <h1>Current <em>lines of work</em></h1>
-    <p class="pg-sub">Guidance and control of autonomous vehicles — from docking manoeuvres to constrained trajectory tracking on water.</p>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="honours.html">Awards</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
   </div>
+  <div class="strip"></div>
 </header>
 
 <main id="main">
-<section class="shell">
-  <div class="threads" style="margin-top:clamp(50px,7vw,96px)">
-
-    <article class="thread rv">
-      <div class="fig">
-        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a vessel approaching a berth along a line of sight with a constrained approach angle">
-          <path class="hair" d="M30 120 L190 42"/>
-          <path class="hair" d="M190 42 L190 120"/>
-          <path class="stroke" d="M30 122 C 78 118, 116 92, 150 62 S 178 44, 188 42"/>
-          <path class="hot" d="M168 55 A 26 26 0 0 1 190 68"/>
-          <path class="fill-sea" d="M24 116 l14 5 -14 5 4 -5 z"/>
-          <rect x="182" y="34" width="16" height="16" class="hot"/>
-          <text x="150" y="82">γ*</text>
-          <text x="36" y="139">vessel</text>
-          <text x="163" y="27">berth</text>
-        </svg>
-        <p class="cap">Fig. 1 — approach-angle constrained terminal geometry</p>
-      </div>
-      <div class="body">
-        <h3><span class="kicker mono">Thread A</span>Guidance for unmanned surface vessels</h3>
-        <p>Terminal guidance laws that deliver a surface vessel to a target with a specified approach angle, and separately with a specified time of arrival, built on true-proportional-navigation. The interesting part is that a USV cannot slew like a missile: the same geometry that makes PN elegant in air becomes a genuinely constrained problem on water.</p>
-        <ul class="tags"><li>TPN</li><li>Impact angle</li><li>Time constraint</li><li>Underactuated</li></ul>
-      </div>
-    </article>
-
-    <article class="thread rv">
-      <div class="fig">
-        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a trajectory confined within a barrier corridor around a reference path">
-          <path class="hair" d="M12 40 C 70 18, 140 92, 208 46"/>
-          <path class="hair" d="M12 106 C 70 84, 140 158, 208 112"/>
-          <path class="stroke" d="M12 73 C 70 51, 140 125, 208 79" stroke-dasharray="6 5"/>
-          <path class="hot" d="M12 78 C 52 44, 92 96, 128 88 S 176 96, 208 84"/>
-          <line x1="12" y1="40" x2="12" y2="106" class="hair"/>
-          <line x1="208" y1="46" x2="208" y2="112" class="hair"/>
-          <text x="16" y="34">barrier</text>
-          <text x="150" y="118">reference</text>
-        </svg>
-        <p class="cap">Fig. 2 — motion confined by a barrier Lyapunov certificate</p>
-      </div>
-      <div class="body">
-        <h3><span class="kicker mono">Thread B</span>Barrier Lyapunov control under motion constraints</h3>
-        <p>A controller that keeps a surface vessel's states inside prescribed bounds for all time — not as a soft penalty, but as a structural property of the Lyapunov function itself. Useful when the constraint is a channel, a safety envelope, or a sensor's field of view rather than a preference.</p>
-        <ul class="tags"><li>Barrier Lyapunov function</li><li>State constraints</li><li>Stability proof</li></ul>
-      </div>
-    </article>
-
-    <article class="thread rv">
-      <div class="fig">
-        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: actuator command saturating against magnitude and rate limits">
-          <line x1="20" y1="20" x2="20" y2="130" class="hair"/>
-          <line x1="20" y1="130" x2="205" y2="130" class="hair"/>
-          <line x1="20" y1="44" x2="205" y2="44" class="hair"/>
-          <line x1="20" y1="116" x2="205" y2="116" class="hair"/>
-          <path class="stroke" d="M20 116 C 48 30, 70 22, 96 44 S 126 128, 150 108 S 186 52, 205 62"/>
-          <path class="hot" d="M20 116 L52 44 L96 44 L128 116 L152 110 C 176 78, 192 62, 205 64"/>
-          <text x="24" y="38">+u̅</text>
-          <text x="24" y="127">−u̅</text>
-          <text x="150" y="26">rate-limited</text>
-        </svg>
-        <p class="cap">Fig. 3 — command vs. magnitude- and rate-limited actuation</p>
-      </div>
-      <div class="body">
-        <h3><span class="kicker mono">Thread C</span>Trajectory tracking with input magnitude &amp; rate limits</h3>
-        <p>Thrusters have a maximum output and a maximum slew. Ignore the second and a controller that looks fine in simulation will chatter a real propulsion system to pieces. This line designs tracking control that respects both, in the presence of environmental disturbance, and proves the resulting closed loop still converges.</p>
-        <ul class="tags"><li>Saturation</li><li>Rate limits</li><li>Disturbance rejection</li></ul>
-      </div>
-    </article>
-
-    <article class="thread rv">
-      <div class="fig">
-        <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: an unmanned vessel converging alongside a moving ship to dock">
-          <path class="hair" d="M18 44 C 80 44, 150 52, 206 62"/>
-          <path class="stroke" d="M16 40 h44 l10 11 -10 11 h-44 z"/>
-          <path class="stroke" d="M150 52 h46 l12 12 -12 12 h-46 z"/>
-          <path class="hot" d="M26 126 C 76 122, 108 104, 136 82 S 160 66, 176 64" stroke-dasharray="5 4"/>
-          <path class="fill-hot" d="M172 60 l12 4 -12 4 3 -4 z"/>
-          <text x="20" y="139">USV</text>
-          <text x="156" y="102">moving ship</text>
-        </svg>
-        <p class="cap">Fig. 4 — rendezvous with a non-stationary berth</p>
-      </div>
-      <div class="body">
-        <h3><span class="kicker mono">Thread D</span>Autonomous docking with stationary &amp; moving ships</h3>
-        <p>The hardest version of the problem: the berth itself is under way. Docking becomes a rendezvous with terminal position, heading and relative-velocity conditions all binding at once — and the approach corridor closes as you get near. Currently in preparation.</p>
-        <ul class="tags"><li>Docking</li><li>Rendezvous</li><li>Moving target</li></ul>
-      </div>
-    </article>
-
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="chips"><span class="chip blue">Research</span><span class="chip green">2023 – present</span></div>
+    <h1>Teaching vehicles to <span class="grad">hold a line</span></h1>
+    <p class="lead">Guidance and control for autonomous surface vessels, drones and underwater craft — designed for the constraints real hardware lives with: limited thrust, limited slew, narrow corridors and moving targets.</p>
   </div>
 </section>
 
-<section class="shell">
-  <footer>
-    <div class="foot-row">
-      <span class="mono">© <span id="yr">2026</span> Ram Milan Kumar Verma</span>
-      <span class="mono" style="color:var(--ink-faint)">Set in Fraunces, Spectral &amp; Courier Prime</span>
-      <a href="index.html" class="mono" style="color:var(--ink-faint);text-decoration:none">← Home</a>
+<section class="section">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow blue">Current lines of work</p>
+      <h2 class="h2">Four research threads</h2>
+      <p class="intro">Each thread starts from a physical limit of the vehicle and asks what a controller must guarantee to respect it.</p>
     </div>
-  </footer>
+    <div class="grid-2">
+
+      <article class="card lift research-card top-blue rv">
+        <figure class="fig" style="margin:0">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a vessel approaching a berth with a constrained approach angle">
+            <path class="hair" d="M30 120 L190 42"/>
+            <path class="hair" d="M190 42 L190 120"/>
+            <path class="stroke" d="M30 122 C 78 118, 116 92, 150 62 S 178 44, 188 42"/>
+            <path class="hot" d="M168 55 A 26 26 0 0 1 190 68"/>
+            <path class="fill-sea" d="M24 116 l14 5 -14 5 4 -5 z"/>
+            <rect x="182" y="34" width="16" height="16" class="hot"/>
+            <text x="150" y="84">γ*</text>
+            <text x="36" y="140">vessel</text>
+            <text x="163" y="27">berth</text>
+          </svg>
+          <figcaption>Approach-angle constrained terminal geometry</figcaption>
+        </figure>
+        <div class="card-body">
+          <span class="thread-label" style="color:var(--blue)">Thread A</span>
+          <h3>Guidance for unmanned surface vessels</h3>
+          <p>Terminal guidance laws that deliver a surface vessel to a target with a specified approach angle, and separately with a specified time of arrival, built on true-proportional-navigation. A USV cannot slew like a missile: the same geometry that makes PN elegant in air becomes a genuinely constrained problem on water.</p>
+          <ul class="chips"><li class="chip blue">TPN</li><li class="chip blue">Impact angle</li><li class="chip blue">Time constraint</li><li class="chip blue">Underactuated</li></ul>
+        </div>
+      </article>
+
+      <article class="card lift research-card top-red rv">
+        <figure class="fig" style="margin:0">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: a trajectory confined within a barrier corridor">
+            <path class="hair" d="M12 40 C 70 18, 140 92, 208 46"/>
+            <path class="hair" d="M12 106 C 70 84, 140 158, 208 112"/>
+            <path class="stroke" d="M12 73 C 70 51, 140 125, 208 79" stroke-dasharray="6 5"/>
+            <path class="hot" d="M12 78 C 52 44, 92 96, 128 88 S 176 96, 208 84"/>
+            <line x1="12" y1="40" x2="12" y2="106" class="hair"/>
+            <line x1="208" y1="46" x2="208" y2="112" class="hair"/>
+            <text x="16" y="33">barrier</text>
+            <text x="150" y="120">reference</text>
+          </svg>
+          <figcaption>Motion confined by a barrier Lyapunov certificate</figcaption>
+        </figure>
+        <div class="card-body">
+          <span class="thread-label" style="color:#c9353a">Thread B</span>
+          <h3>Barrier Lyapunov control under motion constraints</h3>
+          <p>A controller that keeps a surface vessel's states inside prescribed bounds for all time — not as a soft penalty, but as a structural property of the Lyapunov function itself. Useful when the constraint is a channel, a safety envelope, or a sensor's field of view.</p>
+          <ul class="chips"><li class="chip red">Barrier Lyapunov function</li><li class="chip red">State constraints</li><li class="chip red">Stability proof</li></ul>
+        </div>
+      </article>
+
+      <article class="card lift research-card top-amber rv">
+        <figure class="fig" style="margin:0">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: actuator command saturating against magnitude and rate limits">
+            <line x1="20" y1="20" x2="20" y2="130" class="hair"/>
+            <line x1="20" y1="130" x2="205" y2="130" class="hair"/>
+            <line x1="20" y1="44" x2="205" y2="44" class="hair"/>
+            <line x1="20" y1="116" x2="205" y2="116" class="hair"/>
+            <path class="stroke" d="M20 116 C 48 30, 70 22, 96 44 S 126 128, 150 108 S 186 52, 205 62"/>
+            <path class="hot" d="M20 116 L52 44 L96 44 L128 116 L152 110 C 176 78, 192 62, 205 64"/>
+            <text x="24" y="38">+u̅</text>
+            <text x="24" y="127">−u̅</text>
+            <text x="150" y="26">rate-limited</text>
+          </svg>
+          <figcaption>Command vs. magnitude- and rate-limited actuation</figcaption>
+        </figure>
+        <div class="card-body">
+          <span class="thread-label" style="color:#b5700a">Thread C</span>
+          <h3>Trajectory tracking with input magnitude &amp; rate limits</h3>
+          <p>Thrusters have a maximum output and a maximum slew. Ignore the second and a controller that looks fine in simulation will chatter a real propulsion system to pieces. This line designs tracking control that respects both, under environmental disturbance, and proves the closed loop still converges.</p>
+          <ul class="chips"><li class="chip amber">Saturation</li><li class="chip amber">Rate limits</li><li class="chip amber">Disturbance rejection</li></ul>
+        </div>
+      </article>
+
+      <article class="card lift research-card top-green rv">
+        <figure class="fig" style="margin:0">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Diagram: an unmanned vessel converging alongside a moving ship to dock">
+            <path class="hair" d="M18 44 C 80 44, 150 52, 206 62"/>
+            <path class="stroke" d="M16 40 h44 l10 11 -10 11 h-44 z"/>
+            <path class="stroke" d="M150 52 h46 l12 12 -12 12 h-46 z"/>
+            <path class="hot" d="M26 126 C 76 122, 108 104, 136 82 S 160 66, 176 64" stroke-dasharray="5 4"/>
+            <path class="fill-hot" d="M172 60 l12 4 -12 4 3 -4 z"/>
+            <text x="20" y="141">USV</text>
+            <text x="156" y="104">moving ship</text>
+          </svg>
+          <figcaption>Rendezvous with a non-stationary berth</figcaption>
+        </figure>
+        <div class="card-body">
+          <span class="thread-label" style="color:var(--green)">Thread D</span>
+          <h3>Autonomous docking with stationary &amp; moving ships</h3>
+          <p>The hardest version of the problem: the berth itself is under way. Docking becomes a rendezvous with terminal position, heading and relative-velocity conditions all binding at once — and the approach corridor closes as you get near.</p>
+          <ul class="chips"><li class="chip green">Docking</li><li class="chip green">Rendezvous</li><li class="chip green">Moving target</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow violet">How I work</p>
+      <h2 class="h2">Methods, platforms and tools</h2>
+      <p class="intro">Theory is checked against simulation, and simulation against hardware.</p>
+    </div>
+    <div class="grid-3 rv">
+      <div class="card"><div class="card-body">
+        <span class="icon-tile blue"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-6 4 3 4-7"/></svg></span>
+        <h3>Methods</h3>
+        <ul class="chips" style="margin-top:12px">
+          <li class="chip">Barrier Lyapunov functions</li><li class="chip">Proportional navigation</li><li class="chip">Sliding mode control</li>
+          <li class="chip">Integrated guidance &amp; control</li><li class="chip">Input-constrained control</li><li class="chip">Cooperative guidance</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <span class="icon-tile green"><svg viewBox="0 0 24 24"><path d="M3 17h18l-2 3H5z"/><path d="M7 17V9h8l3 4v4"/><path d="M10 9V5"/></svg></span>
+        <h3>Platforms</h3>
+        <ul class="chips" style="margin-top:12px">
+          <li class="chip">Surface vessels</li><li class="chip">Quadrotors</li><li class="chip">Fully-actuated hexarotor</li>
+          <li class="chip">Iron Fish UUV test bed</li><li class="chip">Ground robots (JetBot)</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <span class="icon-tile violet"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        <h3>Tools</h3>
+        <ul class="chips" style="margin-top:12px">
+          <li class="chip">MATLAB / Simulink</li><li class="chip">Python</li><li class="chip">C++</li>
+          <li class="chip">ROS-Gazebo</li><li class="chip">FlightGear</li><li class="chip">Hardware-in-the-loop</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>See the papers behind this work</h2>
+    <p>Journal articles, conference papers and preprints — with links to every published version.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="publications.html">View publications</a>
+      <a class="btn btn-ghost" href="contact.html">Get in touch</a>
+    </div>
+  </div>
 </section>
 </main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>

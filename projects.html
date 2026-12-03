@@ -4,159 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Ram Milan Kumar Verma</title>
-<meta name="description" content="Sponsored work, hardware testbeds, and technology demonstrations by Ram Milan Kumar Verma, IIT Bombay.">
+<meta name="description" content="Sponsored projects and proofs of concept in guidance, navigation and control by Ram Milan Kumar Verma.">
 <meta name="author" content="Ram Milan Kumar Verma">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M4 20c4-6 8 6 12 0s8-6 12 0' stroke='%231e95fd' fill='none' stroke-width='1.6'/%3E%3Cpath d='M4 25c4-6 8 6 12 0s8-6 12 0' stroke='%231e95fd' fill='none' stroke-width='1' opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3.2' stroke='%230d56c9' fill='none' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2540'/%3E%3Cpath d='M5 17c4-5 7 5 11 0s7-5 11 0' stroke='%23ffffff' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='6' y='23' width='5' height='3' fill='%231a6fe0'/%3E%3Crect x='11' y='23' width='5' height='3' fill='%23e5484d'/%3E%3Crect x='16' y='23' width='5' height='3' fill='%23f5a524'/%3E%3Crect x='21' y='23' width='5' height='3' fill='%231f9d63'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="pgbar" id="pgbar" aria-hidden="true"></div>
-<nav class="topnav" id="topnav" aria-label="Main navigation">
-  <div class="tnav">
-    <a class="tnav-brand" href="index.html">Ram Milan Kumar Verma</a>
-    <ul class="tnav-links" id="tnavLinks">
-      <li><a href="index.html">About</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="publications.html">Papers</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="honours.html">Honours</a></li>
-      <li><a href="beyond.html">Beyond</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="tnav-right">
-      <button class="tnav-theme" id="themeBtn" type="button">Day / Night</button>
-      <button class="tnav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
-    </div>
-  </div>
-</nav>
 <a class="skip" href="#main">Skip to content</a>
-<svg class="grain" aria-hidden="true"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gr)" opacity=".5"/></svg>
 
-<header class="page-header">
-  <div class="shell">
-    <span class="pg-breadcrumb">Sponsored work</span>
-    <h1>Projects &amp; <em>proofs of concept</em></h1>
-    <p class="pg-sub">Sponsored work, hardware testbeds, and technology demonstrations.</p>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+      <span class="brand-sub">Ph.D. Scholar · IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="honours.html">Awards</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="cv.pdf" target="_blank" rel="noopener">Download CV</a></li>
+      </ul>
+    </nav>
   </div>
+  <div class="strip"></div>
 </header>
 
 <main id="main">
-<section id="projects" class="shell">
-  <div class="decks" style="margin-top:clamp(50px,7vw,96px)">
-    <div class="rv">
-      <p class="mono" style="color:var(--sea);margin:0 0 18px">Industry &amp; defence</p>
-      <ul class="proj">
-        <li>
-          <span class="stat">Completed</span>
-          <h4>Vibration-Tolerant Robust Controller for a Naval Gun Mount</h4>
-          <span class="funder">ARDE · DRDO, India</span>
-          <p>Wrote the proposal and survey, built the mathematical model, then designed and compared PI, PID, LQR, LQG and loop-shaping controllers to hold barrel orientation against platform vibration.</p>
-        </li>
-        <li>
-          <span class="stat">2024</span>
-          <h4>Engine Thrust Regulator for a Ramjet Engine</h4>
-          <span class="funder">DRDL · DRDO, India</span>
-          <p>Literature survey and proposal for regulating thrust across the ramjet's operating envelope.</p>
-        </li>
-        <li>
-          <span class="stat">2022–23</span>
-          <h4>Flight Simulation &amp; Control — MEAT and tilt-rotor</h4>
-          <span class="funder">L&amp;T Precision Engineering &amp; Systems</span>
-          <p>Mathematical model and control design for a Manoeuvrable Expendable Aerial Target and its variants; a V-22-class tilt-rotor model in MATLAB; deployment to the flight control computer with hardware-in-the-loop test and debug; swarming behaviour simulated and then flown on ground robots; and a guided 155&nbsp;mm artillery shell model.</p>
-        </li>
-        <li>
-          <span class="stat">2020–22</span>
-          <h4>Vital-Sign Estimation from Doppler Radar</h4>
-          <span class="funder">Sleepiz India · contactless sleep monitoring</span>
-          <p>Algorithms estimating breathing and heart rate from raw continuous-wave Doppler radar, plus learning-based models for signal-quality assessment, sleep-stage classification and Apnoea–Hypopnoea Index.</p>
-        </li>
-      </ul>
-    </div>
-
-    <div class="rv">
-      <p class="mono" style="color:var(--sea);margin:0 0 18px">Proofs of concept</p>
-      <ul class="proj">
-        <li>
-          <span class="stat">Ongoing</span>
-          <h4>Fully Actuated Quadrotor for Precision Trajectory Tracking</h4>
-          <span class="funder">MeitY, Government of India</span>
-          <p>A 6-DOF model and controllers for a fully actuated quadrotor, aimed at tasks a conventional multirotor cannot do — passing through narrow openings, close-range imaging, crop monitoring.</p>
-        </li>
-        <li>
-          <span class="stat">Ongoing</span>
-          <h4>UAV Manoeuvring in GPS-Denied Environments</h4>
-          <span class="funder">MeitY, Government of India</span>
-          <p>Design and implementation of a UAV that recovers its own stability after collision inside confined spaces.</p>
-        </li>
-        <li>
-          <span class="stat">2024</span>
-          <h4>Cooperative Object Transportation by UAV Team</h4>
-          <span class="funder">MeitY, Government of India</span>
-          <p>Robust guidance and control letting several UAVs carry one load between locations without fighting each other for it.</p>
-        </li>
-        <li>
-          <span class="stat">2024</span>
-          <h4>Obstacle Avoidance via the Collision-Cone Approach</h4>
-          <span class="funder">MeitY, Government of India</span>
-          <p>Collision-free quadrotor navigation using collision-cone conditions rather than replanning.</p>
-        </li>
-        <li>
-          <span class="stat">2018–19</span>
-          <h4>Earlier work — SLAM, fusion, satellite ADCS</h4>
-          <span class="funder">IIT Bombay · undergraduate &amp; dual-degree</span>
-          <p>Particle-filter SLAM on TurtleBot3 in Gazebo; decentralized vs. centralized Kalman fusion architectures for multi-sensor systems; and ADCS subsystem lead on the IITB Student Satellite, deriving CubeSat equations of motion for non-orthogonal reaction wheels and building the closed-loop simulation framework.</p>
-        </li>
-      </ul>
+<section class="page-hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="chips"><span class="chip blue">Projects</span><span class="chip amber">Sponsored work</span></div>
+    <h1>Projects &amp; <span class="grad">proofs of concept</span></h1>
+    <p class="lead">Work funded by DRDO, MeitY and industry — from naval gun mounts and ramjets to drones that recover from collisions.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>4</b><span>Industry &amp; defence</span></div>
+      <div class="hero-stat"><b>5</b><span>Proofs of concept</span></div>
     </div>
   </div>
 </section>
 
-<!-- PLATES -->
-<section id="plates" class="shell">
-  <div class="s-head rv"><span class="no mono">Log 05</span><span class="dash"></span><span class="meta mono">Figures &amp; hardware</span></div>
-  <h2 class="rv">Plates <span class="alt">from the field</span></h2>
-  <p class="rv" style="max-width:50ch;color:var(--ink-soft);margin:0 0 clamp(26px,3.4vw,42px)">
-    Photographs and figures from the vessels, drones and test beds behind the work above.
-  </p>
-
-  <div class="plates rv">
-    <figure class="plate">
-      <div class="slot"><span class="mono">Plate I</span><span style="font-size:.8rem">assets/plate-1.jpg</span></div>
-      <p class="no">Plate I</p>
-      <figcaption class="cap">Iron Fish — the unmanned underwater vehicle test bed.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="slot"><span class="mono">Plate II</span><span style="font-size:.8rem">assets/plate-2.jpg</span></div>
-      <p class="no">Plate II</p>
-      <figcaption class="cap">Unmanned surface vessel on trial — docking and approach-angle runs.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="slot"><span class="mono">Plate III</span><span style="font-size:.8rem">assets/plate-3.jpg</span></div>
-      <p class="no">Plate III</p>
-      <figcaption class="cap">Fully actuated quadrotor, precision trajectory tracking rig.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="slot"><span class="mono">Plate IV</span><span style="font-size:.8rem">assets/plate-4.jpg</span></div>
-      <p class="no">Plate IV</p>
-      <figcaption class="cap">JetBots in leader-driven formation, hands-on session.</figcaption>
-    </figure>
+<section class="section">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow red">Industry &amp; defence</p>
+      <h2 class="h2">Sponsored engineering projects</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card lift proj top-red rv"><div class="card-body">
+        <div class="proj-top"><span class="icon-tile red" style="margin:0"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18v-4h8l6-6 2 2-6 6v2"/></svg></span><span class="status pub-ok">Completed</span></div>
+        <p class="sponsor">ARDE · DRDO, India</p>
+        <h3>Vibration-Tolerant Robust Controller for a Naval Gun Mount</h3>
+        <p>Wrote the proposal and survey, built the mathematical model, then designed and compared PI, PID, LQR, LQG and loop-shaping controllers to hold barrel orientation against platform vibration.</p>
+      </div></article>
+      <article class="card lift proj top-amber rv"><div class="card-body">
+        <div class="proj-top"><span class="icon-tile amber" style="margin:0"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-4h7l4 4-4 4h-7l-3-4"/></svg></span><span class="status prep">2024</span></div>
+        <p class="sponsor">DRDL · DRDO, India</p>
+        <h3>Engine Thrust Regulator for a Ramjet Engine</h3>
+        <p>Literature survey and proposal for regulating thrust across the ramjet's operating envelope.</p>
+      </div></article>
+      <article class="card lift proj top-blue rv"><div class="card-body">
+        <div class="proj-top"><span class="icon-tile blue" style="margin:0"><svg viewBox="0 0 24 24"><path d="M2 13l8-2 4-7 2 1-2 6 6-1 2 2-6 3 1 6-2 1-4-6-7 1z"/></svg></span><span class="status prep">2022 – 23</span></div>
+        <p class="sponsor">L&amp;T Precision Engineering &amp; Systems</p>
+        <h3>Flight Simulation &amp; Control — MEAT and tilt-rotor</h3>
+        <p>Mathematical model and control design for a Manoeuvrable Expendable Aerial Target and its variants; a V-22-class tilt-rotor model in MATLAB; deployment to the flight control computer with hardware-in-the-loop test and debug; swarming behaviour simulated and then flown on ground robots; and a guided 155&nbsp;mm artillery shell model.</p>
+      </div></article>
+      <article class="card lift proj top-green rv"><div class="card-body">
+        <div class="proj-top"><span class="icon-tile green" style="margin:0"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="status prep">2020 – 22</span></div>
+        <p class="sponsor">Sleepiz India · contactless sleep monitoring</p>
+        <h3>Vital-Sign Estimation from Doppler Radar</h3>
+        <p>Algorithms estimating breathing and heart rate from raw continuous-wave Doppler radar, plus learning-based models for signal-quality assessment, sleep-stage classification and Apnoea–Hypopnoea Index.</p>
+      </div></article>
+    </div>
   </div>
 </section>
 
-<section class="shell">
-  <footer>
-    <div class="foot-row">
-      <span class="mono">© <span id="yr">2026</span> Ram Milan Kumar Verma</span>
-      <span class="mono" style="color:var(--ink-faint)">Set in Fraunces, Spectral &amp; Courier Prime</span>
-      <a href="index.html" class="mono" style="color:var(--ink-faint);text-decoration:none">← Home</a>
+<section class="section soft">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow blue">Research prototypes</p>
+      <h2 class="h2">Proofs of concept</h2>
     </div>
-  </footer>
+    <div class="grid-3">
+      <article class="card lift proj rv"><div class="card-body">
+        <div class="proj-top"><p class="sponsor" style="margin:0">MeitY, Government of India</p><span class="status acc">Ongoing</span></div>
+        <h3>Fully Actuated Quadrotor for Precision Trajectory Tracking</h3>
+        <p>A 6-DOF model and controllers for a fully actuated quadrotor, aimed at tasks a conventional multirotor cannot do — passing through narrow openings, close-range imaging, crop monitoring.</p>
+      </div></article>
+      <article class="card lift proj rv"><div class="card-body">
+        <div class="proj-top"><p class="sponsor" style="margin:0">MeitY, Government of India</p><span class="status acc">Ongoing</span></div>
+        <h3>UAV Manoeuvring in GPS-Denied Environments</h3>
+        <p>Design and implementation of a UAV that recovers its own stability after collision inside confined spaces.</p>
+      </div></article>
+      <article class="card lift proj rv"><div class="card-body">
+        <div class="proj-top"><p class="sponsor" style="margin:0">MeitY, Government of India</p><span class="status prep">2024</span></div>
+        <h3>Cooperative Object Transportation by UAV Team</h3>
+        <p>Robust guidance and control letting several UAVs carry one load between locations without fighting each other for it.</p>
+      </div></article>
+      <article class="card lift proj rv"><div class="card-body">
+        <div class="proj-top"><p class="sponsor" style="margin:0">MeitY, Government of India</p><span class="status prep">2024</span></div>
+        <h3>Obstacle Avoidance via the Collision-Cone Approach</h3>
+        <p>Collision-free quadrotor navigation using collision-cone conditions rather than replanning.</p>
+      </div></article>
+      <article class="card lift proj rv"><div class="card-body">
+        <div class="proj-top"><p class="sponsor" style="margin:0">IIT Bombay · UG &amp; dual-degree</p><span class="status prep">2018 – 19</span></div>
+        <h3>Earlier work — SLAM, fusion, satellite ADCS</h3>
+        <p>Particle-filter SLAM on TurtleBot3 in Gazebo; decentralized vs. centralized Kalman fusion for multi-sensor systems; and ADCS subsystem lead on the IITB Student Satellite, deriving CubeSat equations of motion for non-orthogonal reaction wheels and building the closed-loop simulation framework.</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Gallery</p>
+      <h2 class="h2">From the field</h2>
+      <p class="intro">Photographs of the vessels, drones and test beds behind the work.</p>
+    </div>
+    <div class="gallery rv">
+      <!-- To add a photo: replace <div class="ph">…</div> with <img src="assets/plate-1.jpg" alt="…"> -->
+      <figure class="card shot"><div class="ph">Photo coming soon<br>assets/plate-1.jpg</div><figcaption><b>Underwater</b>Iron Fish — the unmanned underwater vehicle test bed.</figcaption></figure>
+      <figure class="card shot"><div class="ph">Photo coming soon<br>assets/plate-2.jpg</div><figcaption><b>Surface</b>Unmanned surface vessel on trial — docking and approach-angle runs.</figcaption></figure>
+      <figure class="card shot"><div class="ph">Photo coming soon<br>assets/plate-3.jpg</div><figcaption><b>Aerial</b>Fully actuated quadrotor, precision trajectory tracking rig.</figcaption></figure>
+      <figure class="card shot"><div class="ph">Photo coming soon<br>assets/plate-4.jpg</div><figcaption><b>Ground</b>JetBots in leader-driven formation, hands-on session.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Have a problem that needs a controller?</h2>
+    <p>Open to research collaboration with labs and industry on marine and aerial autonomy.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="mailto:rmverma@iitb.ac.in">Email me</a>
+      <a class="btn btn-ghost" href="research.html">See research</a>
+    </div>
+  </div>
 </section>
 </main>
+
+<div class="strip"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand-name">Ram Milan Kumar <span class="swash">Verma</span></span>
+    <nav class="footer-links" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=Hp7C3WkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0004-7480-9838" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram-Milan-Verma-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/ram-milan-verma/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rm-verma" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Department of Aerospace Engineering, IIT Bombay, Powai, Mumbai 400076</p>
+    <p>© <span id="yr">2026</span> Ram Milan Kumar Verma</p>
+  </div>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>

@@ -7,37 +7,45 @@ Live at <https://rm-verma.github.io>
 
 ## Structure
 
-    index.html      the entire site — self-contained, no build step
-    404.html        styled not-found page
-    cv.pdf          current CV (linked from the header and the contact section)
-    .nojekyll       tells GitHub Pages to serve files as-is
-    assets/         images
+    index.html          home — hero, about, journey timeline, news, hobbies
+    research.html       research threads, methods and tools
+    publications.html   journals, conferences, preprints, posters (with filter tabs)
+    projects.html       sponsored projects, proofs of concept, photo gallery
+    teaching.html       teaching assistantships, workshops, mentoring
+    honours.html        awards, schools, service, education
+    contact.html        email and profile links
+    404.html            not-found page
+    style.css           all styles, shared by every page
+    site.js             mobile menu, scroll reveal, publication tabs
+    cv.pdf              current CV
+    assets/             images
+    .nojekyll           tells GitHub Pages to serve files as-is
+
+No build step — edit the HTML directly, commit and push, and GitHub Pages
+redeploys within a minute or two.
 
 ## Editing
 
-Open `index.html` and edit it directly. There is no generator and nothing to
-compile — commit and push, and GitHub Pages redeploys within a minute or two.
-
-Colours live as custom properties on `:root` near the top of the file, with a
-dark-mode block immediately below. Change them in one place and the whole page
-follows.
+- Colours and fonts are custom properties on `:root` at the top of `style.css`.
+- The navigation bar is repeated in every page; when adding a page, copy the
+  `<header>` block and move `aria-current="page"` to the new link.
+- The blue "New" announcement bar is at the top of `index.html`.
 
 ## Adding images
 
-Drop files into `assets/` using these names and aspect ratios:
+| File           | Ratio | Used for                                       |
+|----------------|-------|------------------------------------------------|
+| `portrait.jpg` | 1:1   | profile photo on the home page (appears automatically) |
+| `plate-1.jpg`  | 4:3   | Iron Fish UUV test bed                         |
+| `plate-2.jpg`  | 4:3   | USV on trial                                   |
+| `plate-3.jpg`  | 4:3   | fully actuated quadrotor                       |
+| `plate-4.jpg`  | 4:3   | JetBots in formation                           |
 
-| File               | Ratio | Used for                             |
-|--------------------|-------|--------------------------------------|
-| `portrait.jpg`     | 4:5   | portrait in the *Bearing* section    |
-| `plate-1.jpg`      | 4:3   | Iron Fish UUV test bed               |
-| `plate-2.jpg`      | 4:3   | USV on trial                         |
-| `plate-3.jpg`      | 4:3   | fully actuated quadrotor             |
-| `plate-4.jpg`      | 4:3   | JetBots in formation                 |
-
-Then, in `index.html`, replace that slot's placeholder
+The portrait shows up as soon as `assets/portrait.jpg` exists. For gallery
+photos, in `projects.html` replace the placeholder
 
 ```html
-<div class="slot">…</div>
+<div class="ph">…</div>
 ```
 
 with
@@ -46,9 +54,6 @@ with
 <img src="assets/plate-1.jpg" alt="Iron Fish underwater vehicle test bed">
 ```
 
-The surrounding frame, caption and rotation are already styled.
-
 ## Updating the CV
 
-Replace `cv.pdf` at the repository root. Both links point at it, so nothing
-else needs changing.
+Replace `cv.pdf` at the repository root. Every link points at it.
