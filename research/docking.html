@@ -77,6 +77,43 @@
 </section>
 
 <section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow violet">See it in motion</p>
+    <h2 class="h2">Docking in 3D, animated</h2>
+    <p class="intro">Vehicles start from different points and are brought to the docking station along the approach direction, with range and speed shrinking to zero together. Drag to rotate, scroll to zoom, and change the approach angles to see the paths re-shape.</p>
+    <div class="card anim-card">
+      <div class="anim-stage" id="dockScene" role="img" aria-label="3D animation: vehicles converging on a docking station along a prescribed approach direction"></div>
+      <div class="anim-controls">
+        <div class="anim-buttons">
+          <button class="btn btn-primary btn-sm" type="button" id="dockPlay">Play</button>
+          <button class="btn btn-outline btn-sm" type="button" id="dockReplay">Replay</button>
+        </div>
+        <label>Vehicles
+          <select id="dockCount"><option value="3" selected>3 starts</option><option value="1">1 start</option></select>
+        </label>
+        <label>Approach azimuth \(\psi_{app}\)
+          <input type="range" id="dockAz" min="-90" max="90" step="5" value="45"><output id="dockAzOut">45°</output>
+        </label>
+        <label>Approach elevation \(\theta_{app}\)
+          <input type="range" id="dockEl" min="-60" max="60" step="5" value="25"><output id="dockElOut">25°</output>
+        </label>
+      </div>
+      <div class="anim-stats" aria-live="off">
+        <div><span>Time</span><b id="dockT">0.0 s</b></div>
+        <div><span>Range \(R\)</span><b id="dockR">–</b></div>
+        <div><span>Speed \(V_U\)</span><b id="dockV">–</b></div>
+        <div><span>Angle off approach axis</span><b id="dockAng">–</b></div>
+      </div>
+      <div class="anim-charts">
+        <figure><canvas id="dockChartR"></canvas><figcaption>Range \(R\) vs time</figcaption></figure>
+        <figure><canvas id="dockChartV"></canvas><figcaption>Speed \(V_U\) vs time</figcaption></figure>
+      </div>
+      <p class="src-note anim-note">Illustration of the behaviour on the sliding surfaces, \(\dot R = -k_R R\), \(\dot\theta = -k_\theta(\theta-\theta_F)\), \(\dot\psi = -k_\psi(\psi-\psi_F)\): range decays to zero while the line of sight settles on the approach direction, so the vehicle arrives along the corridor at near-zero speed. Gains are chosen for a clear picture; this is not the paper's simulation. Readouts are for the blue vehicle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap prose">
     <div>
       <p class="eyebrow violet">Docking in 3D space</p>
@@ -138,7 +175,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section soft">
   <div class="wrap">
     <p class="eyebrow">Papers in this thread</p>
     <h2 class="h2">Related publications</h2>
@@ -187,6 +224,9 @@
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+<script src="docking-anim.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 </body>
