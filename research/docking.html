@@ -80,23 +80,31 @@
   <div class="wrap">
     <p class="eyebrow violet">See it in motion</p>
     <h2 class="h2">Docking in 3D, animated</h2>
-    <p class="intro">Vehicles start from different points and are brought to the docking station along the approach direction, with range and speed shrinking to zero together. Drag to rotate, scroll to zoom, and change the approach angles to see the paths re-shape.</p>
+    <p class="intro">The paper's guidance law, simulated live in your browser. Pick one of the three scenarios from the paper or choose your own approach angle. Drag to rotate, scroll to zoom.</p>
     <div class="card anim-card">
-      <div class="anim-stage" id="dockScene" role="img" aria-label="3D animation: vehicles converging on a docking station along a prescribed approach direction"></div>
+      <div class="anim-stage" id="dockScene" role="img" aria-label="3D simulation: vehicles converging on a docking station along a prescribed approach direction"></div>
+      <div class="anim-legend" id="dockLegend"></div>
       <div class="anim-controls">
         <div class="anim-buttons">
           <button class="btn btn-primary btn-sm" type="button" id="dockPlay">Play</button>
           <button class="btn btn-outline btn-sm" type="button" id="dockReplay">Replay</button>
         </div>
-        <label>Vehicles
-          <select id="dockCount"><option value="3" selected>3 starts</option><option value="1">1 start</option></select>
+        <label>Scenario
+          <select id="dockScenario">
+            <option value="c1" selected>Different start points (Fig. 3)</option>
+            <option value="c2">Different station locations (Fig. 4)</option>
+            <option value="c3">Different approach angles (Fig. 5)</option>
+            <option value="custom">Choose the approach angle</option>
+          </select>
         </label>
-        <label>Approach azimuth \(\psi_{app}\)
-          <input type="range" id="dockAz" min="-90" max="90" step="5" value="45"><output id="dockAzOut">45°</output>
-        </label>
-        <label>Approach elevation \(\theta_{app}\)
-          <input type="range" id="dockEl" min="-60" max="60" step="5" value="25"><output id="dockElOut">25°</output>
-        </label>
+        <div class="anim-custom" id="dockCustom" hidden>
+          <label>Azimuth \(\psi_F\)
+            <input type="range" id="dockAz" min="-90" max="90" step="5" value="-45"><output id="dockAzOut">-45°</output>
+          </label>
+          <label>Elevation \(\theta_F\)
+            <input type="range" id="dockEl" min="-60" max="60" step="5" value="-45"><output id="dockElOut">-45°</output>
+          </label>
+        </div>
       </div>
       <div class="anim-stats" aria-live="off">
         <div><span>Time</span><b id="dockT">0.0 s</b></div>
@@ -105,10 +113,10 @@
         <div><span>Angle off approach axis</span><b id="dockAng">–</b></div>
       </div>
       <div class="anim-charts">
-        <figure><canvas id="dockChartR"></canvas><figcaption>Range \(R\) vs time</figcaption></figure>
-        <figure><canvas id="dockChartV"></canvas><figcaption>Speed \(V_U\) vs time</figcaption></figure>
+        <figure><canvas id="dockChartR"></canvas><figcaption>Range \(R\) (m) vs time</figcaption></figure>
+        <figure><canvas id="dockChartV"></canvas><figcaption>Speed \(V_U\) (m/s) vs time</figcaption></figure>
       </div>
-      <p class="src-note anim-note">Illustration of the behaviour on the sliding surfaces, \(\dot R = -k_R R\), \(\dot\theta = -k_\theta(\theta-\theta_F)\), \(\dot\psi = -k_\psi(\psi-\psi_F)\): range decays to zero while the line of sight settles on the approach direction, so the vehicle arrives along the corridor at near-zero speed. Gains are chosen for a clear picture; this is not the paper's simulation. Readouts are for the blue vehicle.</p>
+      <p class="src-note anim-note">Simulated in the browser from the kinematics (1)–(6) and the control law (29), with \(\mathcal{F}\) from (36) and \(\mathcal{G}^{-1}\) from (28), integrated with fourth-order Runge–Kutta (step 0.005 s) until \(R &lt; 0.05\) m. Gains and initial conditions are those of Section IV of the paper. Playback runs at 5× real time; readouts are for the blue vehicle.</p>
     </div>
   </div>
 </section>
@@ -118,7 +126,7 @@
     <div>
       <p class="eyebrow violet">Docking in 3D space</p>
       <h2 class="h2">Model, guidance law and guarantees</h2>
-      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2607.02478" target="_blank" rel="noopener">arXiv:2607.02478</a>. See the paper for the full derivation, the expressions for \(\mathcal{F}\) and \(\mathcal{G}\), and simulation results.</p>
+      <p class="intro" style="margin-bottom:0">From <a href="https://arxiv.org/abs/2607.02478" target="_blank" rel="noopener">arXiv:2607.02478</a>. Equation numbers refer to the paper.</p>
     </div>
 
     <div class="card"><div class="card-body">
@@ -152,6 +160,16 @@
       <div class="eq-block">
         $$\mathcal{U} = -\mathcal{G}^{-1}\mathcal{F} - \mathcal{G}^{-1}\begin{bmatrix} \tilde{M}_R|\mathcal{S}_R|^\alpha\,\mathrm{sign}(\mathcal{S}_R) + N_R\mathcal{S}_R \\ \tilde{M}_\theta|\mathcal{S}_\theta|^\alpha\,\mathrm{sign}(\mathcal{S}_\theta) + N_\theta\mathcal{S}_\theta \\ \tilde{M}_\psi|\mathcal{S}_\psi|^\alpha\,\mathrm{sign}(\mathcal{S}_\psi) + N_\psi\mathcal{S}_\psi \end{bmatrix},\qquad 0 &lt; \alpha &lt; 1,\;\; \tilde{M}_i, N_i &gt; 0$$
       </div>
+      <p>Here \(\dot{\mathcal{S}} = \mathcal{F} + \mathcal{G}\,\mathcal{U}\), with</p>
+      <div class="eq-block">
+        $$f_1 = \frac{V_U^2}{R}\left(\sin^2\theta_U + \cos^2\theta_U\sin^2\psi_U\right) - k_R V_U\cos\theta_U\cos\psi_U$$
+        $$f_2 = -\frac{V_U^2}{R^2}\left(\cos^2\theta_U\sin^2\psi_U\tan\theta + 2\sin\theta_U\cos\theta_U\cos\psi_U\right) - k_\theta\frac{V_U\sin\theta_U}{R}$$
+        $$f_3 = \frac{2V_U^2}{R^2\cos\theta}\sin\psi_U\cos\theta_U\left(\sin\theta_U\tan\theta - \cos\theta_U\cos\psi_U\right) - k_\psi\frac{V_U\cos\theta_U\sin\psi_U}{R\cos\theta}$$
+      </div>
+      <p>\(\mathcal{G} = \mathcal{G}_R\mathcal{G}_\theta\) is the product of a diagonal matrix and an orthogonal one, so its inverse has the closed form</p>
+      <div class="eq-block">
+        $$\mathcal{G}^{-1} = \begin{bmatrix} -\cos\theta_U\cos\psi_U &amp; -R\sin\theta_U &amp; -R\cos\theta\cos\theta_U\sin\psi_U \\ \sin\psi_U &amp; 0 &amp; -R\cos\theta\cos\psi_U \\ \sin\theta_U\cos\psi_U &amp; -R\cos\theta_U &amp; R\cos\theta\sin\theta_U\sin\psi_U \end{bmatrix}$$
+      </div>
     </div></div>
 
     <div class="card"><div class="card-body">
@@ -165,6 +183,25 @@
         $$T \le \frac{1}{k_1(1-\gamma)}\ln\!\left(1 + \frac{k_1}{k_2}\mathcal{W}^{1-\gamma}(0)\right),\qquad k_1 = 2\min_i N_i,\;\; k_2 = 2^{\frac{\alpha+1}{2}}\min_i\tilde{M}_i,\;\; \gamma = \frac{\alpha+1}{2}$$
       </div>
       <p>On the surfaces the reduced dynamics decay exponentially, \(z(t) = z(0)e^{-k_i t}\), so \(R \to 0\), \(\theta \to \theta_F\) and \(\psi \to \psi_F\): the vehicle arrives at the station along the required approach direction.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Near the docking station</h3>
+      <p>The terms in \(\mathcal{F}\) carry \(R\) in their denominators, which raises the question of whether the control effort blows up as \(R \to 0\). It does not: the vehicle first aligns its velocity with the line of sight, so \(\theta_U\) and \(\psi_U\) go to zero before \(R\) does. In that limit \(\dot R = -V_U\), the first control component reduces to \(\mathcal{U}_{f1} \to k_R V_U\), and with the reduced-order dynamics \(\dot R = -k_R R\),</p>
+      <div class="eq-block">
+        $$\mathcal{U}_{f1} \;\to\; k_R^2\,R$$
+      </div>
+      <p>so the control demand falls off linearly with range as the vehicle docks.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>Simulations</h3>
+      <p>The strategy is validated in MATLAB with gains \(k_R = 1\), \(k_\theta = k_\psi = 0.1\), \(\tilde M_R = 0.0317\), \(\tilde M_\theta = 0.6963\), \(\tilde M_\psi = 0.7\), \(N_R = 0.0766\), \(N_\theta = 0.0178\), \(N_\psi = 0.01\) and \(\alpha = 0.9\), in three scenarios — each reproduced in the animation above:</p>
+      <ul class="key-list">
+        <li><b>Different start points (Fig. 3):</b> three initial vehicle states with the station at (10, 10, 10) m and \(\psi_F = \theta_F = -45^\circ\). The vehicle first speeds up, then slows to zero as it nears the station, aligning itself with the approach direction before it docks.</li>
+        <li><b>Different station locations (Fig. 4):</b> the vehicle starts from the origin at 1 m/s and docks with stations at three locations, again reducing speed while holding the approach orientation.</li>
+        <li><b>Different approach angles (Fig. 5):</b> one start and one station, with \((\theta_F, \psi_F)\) of \((10^\circ, 20^\circ)\), \((30^\circ, 60^\circ)\) and \((60^\circ, 0^\circ)\); the vehicle docks along each of them.</li>
+      </ul>
     </div></div>
 
     <div class="card"><div class="card-body">
